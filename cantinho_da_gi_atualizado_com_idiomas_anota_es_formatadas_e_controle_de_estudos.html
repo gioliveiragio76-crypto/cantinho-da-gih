@@ -1,0 +1,1392 @@
+<!-- ... existing code ... -->
+            --danger: #D96B7B;
+            --shadow-soft: 0 8px 24px rgba(102, 78, 108, 0.07);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        /* ==================== EDITOR DE TEXTO RICO (NEGRITO / ITÁLICO) ==================== */
+        .rich-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+            border-bottom: none;
+            border-radius: 14px 14px 0 0;
+            padding: 8px 10px;
+        }
+
+        .rich-btn {
+            min-width: 32px;
+            height: 30px;
+            padding: 0 9px;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background-color 0.15s, transform 0.1s;
+        }
+
+        .rich-btn:hover {
+            background-color: var(--lavender);
+        }
+
+        .rich-btn:active {
+            transform: scale(0.95);
+        }
+
+        .rich-editor {
+            min-height: 150px;
+            max-height: 360px;
+            overflow-y: auto;
+            background-color: #FFFDFB;
+            border: 1px solid var(--border-soft);
+            border-radius: 0 0 14px 14px;
+            padding: 13px 15px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .rich-editor:focus {
+            border-color: var(--lavender-deep);
+            background-color: #FFFFFF;
+        }
+
+        .rich-editor:empty::before {
+            content: attr(data-placeholder);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .rich-editor ul {
+            padding-left: 20px;
+            margin: 6px 0;
+        }
+
+        .rich-preview-html ul {
+            padding-left: 20px;
+            margin: 4px 0;
+        }
+
+        .rich-preview-html mark {
+            background-color: var(--butter);
+            color: var(--text-main);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        /* ==================== IDIOMAS: ALFABETO & NÚMEROS ==================== */
+        .alpha-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .alpha-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 960px) {
+            .alpha-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        .alpha-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(102, 78, 108, 0.05);
+            position: relative;
+            transition: transform 0.15s;
+        }
+
+        .alpha-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .alpha-glyph {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .alpha-sound {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--lavender-deep);
+            margin-top: 4px;
+        }
+
+        .alpha-ex {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+<!-- ... existing code ... -->
+            <!-- Navegação das 7 Abas -->
+            <nav class="tabs-bar">
+                <button type="button" onclick="switchTab('shopping')" id="tab-btn-shopping" class="tab-btn active">🛍️ Comprinhas</button>
+                <button type="button" onclick="switchTab('journal')" id="tab-btn-journal" class="tab-btn">📖 Reading Journal</button>
+                <button type="button" onclick="switchTab('fics')" id="tab-btn-fics" class="tab-btn">✍️ Minhas Fics</button>
+                <button type="button" onclick="switchTab('languages')" id="tab-btn-languages" class="tab-btn">🌍 Idiomas</button>
+                <button type="button" onclick="switchTab('finance')" id="tab-btn-finance" class="tab-btn">💳 Financeiro</button>
+                <button type="button" onclick="switchTab('notes')" id="tab-btn-notes" class="tab-btn">📝 Coisinhas da Vida</button>
+                <button type="button" onclick="switchTab('college')" id="tab-btn-college" class="tab-btn">🎓 Faculdade</button>
+            </nav>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+        <!-- ==================== ABA 3: MINHAS FICS (ESCRITA + ANOTAÇÕES + MAPA MENTAL + VOCABULÁRIO) ==================== -->
+        <section id="sec-fics" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Minhas Fics & Universo Criativo ✍️</h1>
+                    <p class="section-desc">Acompanhe os capítulos atualizados, escreva anotações em negrito/itálico, conecte ideias e guarde palavras novas.</p>
+                </div>
+                <div class="subtabs-bar">
+                    <button type="button" onclick="switchFicSubtab('list')" id="ficsub-list" class="subtab-btn active">📚 Minhas Fanfics</button>
+                    <button type="button" onclick="switchFicSubtab('notes')" id="ficsub-notes" class="subtab-btn">🗒️ Anotações & Ideias</button>
+                    <button type="button" onclick="switchFicSubtab('mindmap')" id="ficsub-mindmap" class="subtab-btn">🧠 Mapa Mental</button>
+                    <button type="button" onclick="switchFicSubtab('vocab')" id="ficsub-vocab" class="subtab-btn">🔤 Vocabulário & Sinônimos</button>
+                </div>
+            </div>
+
+            <!-- SUB-ABA 3.1: MINHAS FANFICS -->
+            <div id="fic-panel-list" class="stack">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Suas histórias em escrita no Wattpad (adicione novas sempre que começar outra!):</span>
+                    <button type="button" onclick="openMyFicModal()" class="btn-pastel-primary">+ Nova Fanfic</button>
+                </div>
+                <div id="my-fics-grid" class="grid-3"></div>
+            </div>
+
+            <!-- SUB-ABA 3.2: ANOTAÇÕES RÁPIDAS & IDEIAS FORMATADAS -->
+            <div id="fic-panel-notes" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Caderno de Ideias & Cenas Rápidas 🗒️</h3>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">Use <strong>Negrito</strong>, <em>Itálico</em>, Sublinhado ou Destaque para organizar diálogos e cenas</span>
+                    </div>
+
+                    <form onsubmit="saveFicRichNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="fic-rnote-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Título da Anotação / Cena *</label>
+                                <input type="text" id="fic-rnote-title" required placeholder="Ex: Diálogo do reencontro no capítulo 16" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Vincular à Fanfic</label>
+                                <select id="fic-rnote-fic" class="select"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'bold')" class="rich-btn" title="Negrito (Ctrl+B)"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'italic')" class="rich-btn" title="Itálico (Ctrl+I)"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'underline')" class="rich-btn" title="Sublinhado (Ctrl+U)"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'insertUnorderedList')" class="rich-btn" title="Lista com marcadores">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('fic-rnote-editor')" class="rich-btn" style="background: var(--butter);" title="Destacar trecho">🖍️ Destaque</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'removeFormat')" class="rich-btn" style="font-weight: 600; color: var(--text-muted);" title="Limpar formatação">Limpar</button>
+                            </div>
+                            <div id="fic-rnote-editor" class="rich-editor" contenteditable="true" data-placeholder="Escreva aqui rascunhos de cenas, falas marcantes, ideias de plot twist em negrito ou pensamentos dos personagens em itálico..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="fic-rnote-cancel-btn" onclick="resetFicRichNoteForm()" class="btn-soft hidden">Cancelar Edição</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <label class="field-label" style="margin: 0;">Filtrar por Fanfic:</label>
+                        <select id="fic-rnote-filter" onchange="renderFicRichNotes()" class="select" style="width: auto;"></select>
+                    </div>
+                    <span id="fic-rnote-count" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">0 anotações</span>
+                </div>
+
+                <div id="fic-rnotes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA 3.3: MAPA MENTAL DE IDEIAS -->
+            <div id="fic-panel-mindmap" class="stack hidden">
+<!-- ... existing code ... -->
+            <!-- SUB-ABA 3.4: VOCABULÁRIO & SINÔNIMOS -->
+            <div id="fic-panel-vocab" class="grid-2 hidden" style="align-items: start;">
+<!-- ... existing code ... -->
+            </div>
+        </section>
+
+        <!-- ==================== NOVA ABA: IDIOMAS ==================== -->
+        <section id="sec-languages" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Estudo de Idiomas 🌍</h1>
+                    <p class="section-desc">Organize suas anotações, palavras por tema, alfabeto, números e tempo de estudo de cada idioma.</p>
+                </div>
+                <button type="button" onclick="openModal('modal-new-lang')" class="btn-pastel-primary">+ Novo Idioma</button>
+            </div>
+
+            <!-- Seletor de Idiomas -->
+            <div id="lang-selector-strip" class="notebooks-strip"></div>
+
+            <!-- Sub-abas de Idiomas -->
+            <div class="subtabs-bar">
+                <button type="button" onclick="switchLangSubtab('notes')" id="langsub-notes" class="subtab-btn active">🗒️ Anotações</button>
+                <button type="button" onclick="switchLangSubtab('words')" id="langsub-words" class="subtab-btn">💬 Palavras por Tema</button>
+                <button type="button" onclick="switchLangSubtab('alpha')" id="langsub-alpha" class="subtab-btn">🔤 Alfabeto & Números</button>
+                <button type="button" onclick="switchLangSubtab('study')" id="langsub-study" class="subtab-btn">⏱️ Controle de Estudos</button>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 1: ANOTAÇÕES FORMATADAS -->
+            <div id="lang-panel-notes" class="stack">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Caderno de Gramática & Regras (<span id="lang-notes-title-badge">Inglês</span>)</h3>
+                        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Destaque regras em <strong>Negrito</strong> e exemplos em <em>Itálico</em></span>
+                    </div>
+
+                    <form onsubmit="saveLangNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="lang-note-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Assunto / Regra *</label>
+                                <input type="text" id="lang-note-topic" required placeholder="Ex: Verbos no passado ou Partículas básicas" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Categoria</label>
+                                <select id="lang-note-cat" class="select">
+                                    <option value="Gramática">Gramática</option>
+                                    <option value="Pronúncia">Pronúncia</option>
+                                    <option value="Expressões">Expressões & Gírias</option>
+                                    <option value="Cultura & Dicas">Cultura & Dicas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'bold')" class="rich-btn" title="Negrito"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'italic')" class="rich-btn" title="Itálico"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'underline')" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'insertUnorderedList')" class="rich-btn" title="Lista">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('lang-note-editor')" class="rich-btn" style="background: var(--butter);">🖍️ Destaque</button>
+                            </div>
+                            <div id="lang-note-editor" class="rich-editor" contenteditable="true" data-placeholder="Anote explicações, estruturas de frases, exceções e exemplos com tradução..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="lang-note-cancel-btn" onclick="resetLangNoteForm()" class="btn-soft hidden">Cancelar</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="lang-notes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 2: PALAVRAS POR TEMA -->
+            <div id="lang-panel-words" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Adicionar Nova Palavra / Expressão 💬</h3>
+                    <form onsubmit="addLangWord(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Palavra no Idioma *</label>
+                            <input type="text" id="lw-word" required placeholder="Ex: Wanderlust / 여권" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tradução / Significado *</label>
+                            <input type="text" id="lw-meaning" required placeholder="Ex: Vontade de viajar / Passaporte" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tema</label>
+                            <select id="lw-theme" class="select">
+                                <option value="Cotidiano">🏠 Cotidiano</option>
+                                <option value="Viagens">✈️ Viagens</option>
+                                <option value="Trabalho">💼 Trabalho</option>
+                                <option value="Escola">🎒 Escola</option>
+                                <option value="Outros">✨ Outros</option>
+                            </select>
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="lw-example" placeholder="Pronúncia ou frase de exemplo (Opcional)" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary">+ Guardar Palavra</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="lw-theme-pills">
+                        <button type="button" onclick="setLangWordTheme('ALL')" data-lw-theme="ALL" class="tab-btn active" style="padding: 6px 12px; font-size: 0.76rem;">Todos os Temas</button>
+                        <button type="button" onclick="setLangWordTheme('Cotidiano')" data-lw-theme="Cotidiano" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">🏠 Cotidiano</button>
+                        <button type="button" onclick="setLangWordTheme('Viagens')" data-lw-theme="Viagens" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">✈️ Viagens</button>
+                        <button type="button" onclick="setLangWordTheme('Trabalho')" data-lw-theme="Trabalho" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">💼 Trabalho</button>
+                        <button type="button" onclick="setLangWordTheme('Escola')" data-lw-theme="Escola" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">🎒 Escola</button>
+                        <button type="button" onclick="setLangWordTheme('Outros')" data-lw-theme="Outros" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">✨ Outros</button>
+                    </div>
+                    <input type="text" id="lw-search" oninput="renderLangWords()" placeholder="Buscar palavra..." class="input" style="max-width: 220px;">
+                </div>
+
+                <div id="lang-words-grid" class="grid-3"></div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 3: ALFABETO & NÚMEROS -->
+            <div id="lang-panel-alpha" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Adicionar Letra, Caractere ou Número 🔤</h3>
+                    <form onsubmit="addLangSymbol(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Tipo</label>
+                            <select id="ls-kind" class="select">
+                                <option value="alphabet">Alfabeto / Caractere</option>
+                                <option value="number">Número / Contagem</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Letra / Caractere / Número *</label>
+                            <input type="text" id="ls-char" required placeholder="Ex: 아, Ñ, 10, 하나" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Som / Pronúncia *</label>
+                            <input type="text" id="ls-sound" required placeholder="Ex: 'a' / 'enhe' / 'dez (hana)'" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="ls-example" placeholder="Exemplo de uso ou dica de escrita (Opcional)" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary">+ Adicionar Cartão</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="stack" style="gap: 10px;">
+                    <h3 style="font-size: 0.96rem; font-weight: 800;">Alfabeto, Caracteres & Sons ✨</h3>
+                    <div id="lang-alphabet-grid" class="alpha-grid"></div>
+                </div>
+
+                <div class="stack" style="gap: 10px;">
+                    <h3 style="font-size: 0.96rem; font-weight: 800;">Números & Contagem 🔢</h3>
+                    <div id="lang-numbers-grid" class="alpha-grid"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 4: CONTROLE DE ESTUDOS DE IDIOMAS -->
+            <div id="lang-panel-study" class="stack hidden">
+                <div class="kpi-grid">
+                    <div class="kpi-box kpi-lavender">
+                        <div class="kpi-title">Tempo Total Estudado</div>
+                        <div class="kpi-num" id="lang-study-total-time">0h 00m</div>
+                        <div class="kpi-sub" id="lang-study-total-sessions">0 sessões registradas</div>
+                    </div>
+                    <div class="kpi-box kpi-mint">
+                        <div class="kpi-title">Dias Estudados</div>
+                        <div class="kpi-num" id="lang-study-days">0 dias</div>
+                        <div class="kpi-sub">Constância no idioma</div>
+                    </div>
+                    <div class="kpi-box kpi-blush">
+                        <div class="kpi-title">Média por Sessão</div>
+                        <div class="kpi-num" id="lang-study-avg">0 min</div>
+                        <div class="kpi-sub">Ritmo de estudo</div>
+                    </div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Registrar Sessão de Estudo ⏱️</h3>
+                    <form onsubmit="addLangStudySession(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Data do Estudo *</label>
+                            <input type="date" id="lstudy-date" required class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tempo Estudado (minutos) *</label>
+                            <input type="number" min="1" max="720" id="lstudy-mins" required placeholder="Ex: 45" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">O que você estudou? *</label>
+                            <input type="text" id="lstudy-topic" required placeholder="Ex: Vocabulário de viagens + escuta" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn-pastel-primary btn-mint">+ Registrar Estudo</button>
+                        </div>
+                    </form>
+
+                    <div id="lang-study-list" class="stack" style="gap: 8px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABA 4: CONTROLE FINANCEIRO ==================== -->
+        <section id="sec-finance" class="tab-section stack hidden">
+<!-- ... existing code ... -->
+        <!-- ==================== ABA 6: FACULDADE ==================== -->
+        <section id="sec-college" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Faculdade 🎓</h1>
+                    <p class="section-desc">Gerencie semestre, matérias, provas, anotações em negrito/itálico e suas horas de estudo.</p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border-soft); padding: 6px 12px; border-radius: 12px;">
+                        <span style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">Semestre:</span>
+                        <input type="text" id="college-semester-input" onchange="updateSemester(this.value)" style="width: 72px; border: none; background: transparent; font-weight: 800; font-size: 0.85rem; outline: none;">
+                    </div>
+                    <button type="button" onclick="openSubjectModal()" class="btn-soft">+ Matéria</button>
+                    <button type="button" onclick="openExamModal()" class="btn-pastel-primary">+ Prova / Trabalho</button>
+                </div>
+            </div>
+
+            <!-- Sub-abas da Faculdade -->
+            <div class="subtabs-bar">
+                <button type="button" onclick="switchCollegeSubtab('overview')" id="colsub-overview" class="subtab-btn active">📚 Matérias & Provas</button>
+                <button type="button" onclick="switchCollegeSubtab('notes')" id="colsub-notes" class="subtab-btn">🗒️ Anotações das Aulas</button>
+                <button type="button" onclick="switchCollegeSubtab('study')" id="colsub-study" class="subtab-btn">⏱️ Controle de Estudos</button>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 1: MATÉRIAS & PROVAS -->
+            <div id="college-panel-overview" class="stack">
+                <div>
+                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 12px;">Matérias do Semestre</h3>
+                    <div id="college-subjects-grid" class="grid-3"></div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800;">Cronograma de Provas & Entregas 📅</h3>
+                        <span id="college-exams-count" style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">0 avaliações</span>
+                    </div>
+                    <div id="college-exams-list" class="stack" style="gap: 10px;"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 2: ANOTAÇÕES DAS AULAS (NEGRITO / ITÁLICO) -->
+            <div id="college-panel-notes" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Resumos & Anotações das Aulas 🗒️</h3>
+                        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Destaque conceitos em <strong>Negrito</strong>, <em>Itálico</em> ou marca-texto</span>
+                    </div>
+
+                    <form onsubmit="saveCollegeNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="col-note-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Título da Aula / Resumo *</label>
+                                <input type="text" id="col-note-title" required placeholder="Ex: Resumo Aula 04 — Conceitos Principais" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Matéria</label>
+                                <select id="col-note-subject" class="select"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'bold')" class="rich-btn" title="Negrito"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'italic')" class="rich-btn" title="Itálico"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'underline')" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'insertUnorderedList')" class="rich-btn" title="Lista">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('col-note-editor')" class="rich-btn" style="background: var(--butter);">🖍️ Destaque</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'removeFormat')" class="rich-btn" style="font-weight: 600; color: var(--text-muted);">Limpar</button>
+                            </div>
+                            <div id="col-note-editor" class="rich-editor" contenteditable="true" data-placeholder="Escreva aqui o conteúdo da aula, citações de autores em itálico, definições importantes em negrito..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="col-note-cancel-btn" onclick="resetCollegeNoteForm()" class="btn-soft hidden">Cancelar Edição</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <label class="field-label" style="margin: 0;">Filtrar por Matéria:</label>
+                        <select id="col-note-filter" onchange="renderCollegeNotes()" class="select" style="width: auto;"></select>
+                    </div>
+                    <span id="col-note-count" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">0 anotações</span>
+                </div>
+
+                <div id="college-notes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 3: CONTROLE DE ESTUDOS DA FACULDADE -->
+            <div id="college-panel-study" class="stack hidden">
+                <div class="kpi-grid">
+                    <div class="kpi-box kpi-peach">
+                        <div class="kpi-title">Tempo Total Estudado</div>
+                        <div class="kpi-num" id="col-study-total-time">0h 00m</div>
+                        <div class="kpi-sub" id="col-study-total-sessions">0 sessões registradas</div>
+                    </div>
+                    <div class="kpi-box kpi-mint">
+                        <div class="kpi-title">Dias de Estudo</div>
+                        <div class="kpi-num" id="col-study-days">0 dias</div>
+                        <div class="kpi-sub">Dedicação no semestre</div>
+                    </div>
+                    <div class="kpi-box kpi-lavender">
+                        <div class="kpi-title">Matéria Mais Estudada</div>
+                        <div class="kpi-num" id="col-study-top-sub" style="font-size: 1.15rem; margin-top: 8px;">—</div>
+                        <div class="kpi-sub" id="col-study-top-sub-mins">0 min</div>
+                    </div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Registrar Tempo de Estudo da Faculdade ⏱️</h3>
+                    <form onsubmit="addCollegeStudySession(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Matéria *</label>
+                            <select id="cstudy-subject" class="select"></select>
+                        </div>
+                        <div>
+                            <label class="field-label">Data *</label>
+                            <input type="date" id="cstudy-date" required class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tempo Estudado (minutos) *</label>
+                            <input type="number" min="1" max="720" id="cstudy-mins" required placeholder="Ex: 60" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="cstudy-topic" required placeholder="O que você estudou / revisou? (Ex: Lista de exercícios + resumo p/ P1)" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary btn-mint">+ Registrar Estudo</button>
+                        </div>
+                    </form>
+
+                    <div id="col-study-list" class="stack" style="gap: 8px;"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAIS ==================== -->
+<!-- ... existing code ... -->
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-exam')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Salvar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Novo Idioma -->
+    <div id="modal-new-lang" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Adicionar Novo Idioma 🌍</h3>
+                <button type="button" onclick="closeModal('modal-new-lang')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="addNewLanguage(event)" class="modal-body">
+                <div>
+                    <label class="field-label">Nome do Idioma *</label>
+                    <input type="text" id="new-lang-name" required placeholder="Ex: Francês, Japonês, Italiano..." class="input">
+                </div>
+                <div>
+                    <label class="field-label">Emoji / Bandeira</label>
+                    <input type="text" id="new-lang-flag" value="🇫🇷" maxlength="4" class="input">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-new-lang')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Criar Idioma</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Backup JSON -->
+<!-- ... existing code ... -->
+                { id: 'vc-2', word: 'Inefável', tone: 'Romance', meaning: 'Algo tão intenso ou belo que não pode ser descrito em palavras.', example: 'Sentiu uma ternura inefável ao vê-lo sorrir.' },
+                { id: 'vc-3', word: 'Melancolia', tone: 'Angst', meaning: 'Tristeza profunda, doce e contemplativa.', example: 'A chuva trazia uma melancolia silenciosa para o quarto.' }
+            ],
+            ficRichNotes: [
+                {
+                    id: 'frn-1',
+                    ficId: 'mf-1',
+                    title: 'Diálogo da carta na chuva (Cap. 15)',
+                    updatedAt: 'Hoje',
+                    html: '<p><strong>Cena:</strong> Ele abre o envelope ainda molhado no corredor da faculdade.</p><p><em>— Você achou mesmo que eu não reconheceria a sua letra depois de tantos meses?</em> — ele sussurrou, segurando a folha com cuidado.</p><ul><li>Mostrar o contraste entre a chuva lá fora e o silêncio entre os dois</li><li>Terminar o capítulo nesse gancho!</li></ul>'
+                },
+                {
+                    id: 'frn-2',
+                    ficId: 'general',
+                    title: 'Ideias de frases & metáforas suaves ✨',
+                    updatedAt: 'Ontem',
+                    html: '<p><strong>Para momentos de conforto:</strong> <em>"Era como chegar em casa depois de um dia frio e encontrar a luz acesa."</em></p><p><mark>Lembrete:</mark> explorar mais linguagem sensorial (cheiro de café, som de páginas virando).</p>'
+                }
+            ],
+            languages: [
+                { id: 'lang-en', name: 'Inglês', flag: '🇺🇸' },
+                { id: 'lang-es', name: 'Espanhol', flag: '🇪🇸' },
+                { id: 'lang-kr', name: 'Coreano', flag: '🇰🇷' }
+            ],
+            langNotes: [
+                {
+                    id: 'ln-1',
+                    langId: 'lang-en',
+                    topic: 'Diferença entre Present Perfect e Simple Past',
+                    cat: 'Gramática',
+                    updatedAt: 'Hoje',
+                    html: '<p><strong>Simple Past:</strong> usamos quando o tempo já acabou e está definido (<em>yesterday, last year</em>).</p><p><strong>Present Perfect (have/has + particípio):</strong> experiências de vida ou ações que refletem no agora. Ex: <em>I have read this fanfic three times!</em></p>'
+                },
+                {
+                    id: 'ln-2',
+                    langId: 'lang-kr',
+                    topic: 'Estrutura básica de frase (SOV) & Partículas',
+                    cat: 'Gramática',
+                    updatedAt: 'Ontem',
+                    html: '<p>No coreano, o <strong>verbo sempre vai no final</strong> da frase!</p><ul><li><strong>은/는:</strong> marcador de tópico</li><li><strong>을/를:</strong> marcador de objeto</li><li>Ex: <em>저는 책을 읽어요</em> (Eu leio um livro)</li></ul>'
+                }
+            ],
+            langWords: [
+                { id: 'lw-1', langId: 'lang-en', theme: 'Cotidiano', word: 'Cozy', meaning: 'Aconchegante, quentinho e confortável', example: 'My room feels so cozy when it rains.' },
+                { id: 'lw-2', langId: 'lang-en', theme: 'Viagens', word: 'Boarding pass', meaning: 'Cartão de embarque', example: 'Keep your passport and boarding pass ready.' },
+                { id: 'lw-3', langId: 'lang-en', theme: 'Trabalho', word: 'Deadline', meaning: 'Prazo final de entrega', example: 'The project deadline is next Friday.' },
+                { id: 'lw-4', langId: 'lang-en', theme: 'Escola', word: 'Assignment', meaning: 'Trabalho / tarefa acadêmica', example: 'I finished my literature assignment.' },
+                { id: 'lw-5', langId: 'lang-es', theme: 'Cotidiano', word: 'Sobremesa', meaning: 'Conversa agradável à mesa depois de comer', example: 'Nos quedamos de sobremesa hablando por horas.' },
+                { id: 'lw-6', langId: 'lang-kr', theme: 'Viagens', word: '지하철 (Jihacheol)', meaning: 'Metrô', example: '지하철역이 어디예요? (Onde fica a estação de metrô?)' }
+            ],
+            langSymbols: [
+                { id: 'ls-1', langId: 'lang-kr', kind: 'alphabet', char: 'ㅏ', sound: 'a', example: 'Som aberto de "a" (ex: 아 = a)' },
+                { id: 'ls-2', langId: 'lang-kr', kind: 'alphabet', char: 'ㅓ', sound: 'eo (ó)', example: 'Som entre "ó" e "ã"' },
+                { id: 'ls-3', langId: 'lang-kr', kind: 'alphabet', char: 'ㄱ', sound: 'g / k', example: 'Consoante inicial suave' },
+                { id: 'ls-4', langId: 'lang-kr', kind: 'number', char: '하나 (1)', sound: 'Hana', example: 'Sistema nativo coreano' },
+                { id: 'ls-5', langId: 'lang-kr', kind: 'number', char: '둘 (2)', sound: 'Dul', example: 'Usado para contar objetos e horas' },
+                { id: 'ls-6', langId: 'lang-en', kind: 'alphabet', char: 'TH', sound: '/θ/ ou /ð/', example: 'Think (suave) vs This (vibrado)' },
+                { id: 'ls-7', langId: 'lang-en', kind: 'number', char: '1st / 2nd / 3rd', sound: 'First, Second, Third', example: 'Números ordinais para datas' },
+                { id: 'ls-8', langId: 'lang-es', kind: 'alphabet', char: 'Ñ', sound: 'enhe (nh)', example: 'Mañana, sueño, español' },
+                { id: 'ls-9', langId: 'lang-es', kind: 'number', char: '15 — Quince', sound: 'Quince', example: 'Números de 11 a 15 têm escrita própria' }
+            ],
+            langStudyLogs: [
+                { id: 'lsl-1', langId: 'lang-en', date: '2026-12-20', minutes: 45, topic: 'Leitura de capítulo em inglês + vocabulário cotidiano' },
+                { id: 'lsl-2', langId: 'lang-kr', date: '2026-12-21', minutes: 35, topic: 'Prática de Hangul (vogais) e números de 1 a 10' }
+            ],
+            finance: [
+<!-- ... existing code ... -->
+            college: {
+                semester: '2026.2',
+                subjects: [
+                    { id: 'sub-1', name: 'Teorias da Comunicação', schedule: 'Segunda • 19h', absences: 1, maxAbsences: 10 },
+                    { id: 'sub-2', name: 'Produção Textual e Narrativa', schedule: 'Quarta • 19h', absences: 0, maxAbsences: 10 },
+                    { id: 'sub-3', name: 'Metodologia de Pesquisa', schedule: 'Quinta • 20h45', absences: 2, maxAbsences: 8 }
+                ],
+                exams: [
+                    { id: 'ex-1', subject: 'Teorias da Comunicação', type: 'Prova', date: '2026-10-15', topic: 'Unidades 1 e 2 • Escola de Frankfurt', done: false },
+                    { id: 'ex-2', subject: 'Produção Textual e Narrativa', type: 'Trabalho', date: '2026-10-22', topic: 'Entrega de conto autoral', done: false }
+                ],
+                notes: [
+                    {
+                        id: 'cn-1',
+                        subject: 'Teorias da Comunicação',
+                        title: 'Resumo Aula 03 — Indústria Cultural',
+                        updatedAt: 'Hoje',
+                        html: '<p><strong>Conceito central:</strong> padronização dos bens culturais para consumo em massa (<em>Adorno & Horkheimer</em>).</p><ul><li>Diferença entre cultura popular espontânea e cultura de massa</li><li><mark>Cai na P1:</mark> relação entre mídia, repetição e entretenimento</li></ul>'
+                    }
+                ],
+                studyLogs: [
+                    { id: 'csl-1', subject: 'Teorias da Comunicação', date: '2026-12-20', minutes: 75, topic: 'Fichamento do texto base + revisão para P1' },
+                    { id: 'csl-2', subject: 'Produção Textual e Narrativa', date: '2026-12-21', minutes: 50, topic: 'Estrutura narrativa e revisão de conto' }
+                ]
+            }
+        };
+
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let activeNotebookId = 'ALL';
+        let activeNoteId = 'nt-1';
+        let activeLangId = 'lang-en';
+        let activeLangWordTheme = 'ALL';
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const def = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    state = {
+                        ...def,
+                        ...parsed,
+                        college: {
+                            ...def.college,
+                            ...(parsed.college || {}),
+                            notes: Array.isArray(parsed?.college?.notes) ? parsed.college.notes : def.college.notes,
+                            studyLogs: Array.isArray(parsed?.college?.studyLogs) ? parsed.college.studyLogs : def.college.studyLogs
+                        }
+                    };
+                } else {
+                    saveState(false);
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar dados:', e);
+            }
+        }
+<!-- ... existing code ... -->
+        function renderAll() {
+            renderShopping();
+            renderJournal();
+            renderMyFics();
+            renderFicRichNotes();
+            renderMindmap();
+            renderVocab();
+            renderLanguages();
+            renderFinance();
+            renderNotes();
+            renderCollege();
+        }
+
+        // ==================== SANITIZAÇÃO HTML RICO (NEGRITO / ITÁLICO / LISTA) ====================
+        function sanitizeRichHTML(dirtyHtml) {
+            const tpl = document.createElement('template');
+            tpl.innerHTML = dirtyHtml || '';
+            const allowedTags = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'P', 'BR', 'DIV', 'SPAN', 'MARK']);
+
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) return;
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    node.remove();
+                    return;
+                }
+                const tag = node.tagName.toUpperCase();
+                if (!allowedTags.has(tag)) {
+                    const parent = node.parentNode;
+                    while (node.firstChild) parent.insertBefore(node.firstChild, node);
+                    parent.removeChild(node);
+                    return;
+                }
+                Array.from(node.attributes).forEach(attr => node.removeAttribute(attr.name));
+                Array.from(node.childNodes).forEach(cleanNode);
+            }
+
+            Array.from(tpl.content.childNodes).forEach(cleanNode);
+            return tpl.innerHTML.trim();
+        }
+
+        function execRichCmd(editorId, command) {
+            const ed = document.getElementById(editorId);
+            if (!ed) return;
+            ed.focus();
+            document.execCommand(command, false, null);
+        }
+
+        function execRichHighlight(editorId) {
+            const ed = document.getElementById(editorId);
+            if (!ed) return;
+            ed.focus();
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+            const range = sel.getRangeAt(0);
+            const mark = document.createElement('mark');
+            try {
+                range.surroundContents(mark);
+            } catch (e) {
+                document.execCommand('hiliteColor', false, '#FDF0C4');
+            }
+        }
+
+        function formatMinutesToHours(totalMins) {
+            const m = Math.max(0, parseInt(totalMins, 10) || 0);
+            const hrs = Math.floor(m / 60);
+            const rem = m % 60;
+            return `${hrs}h ${String(rem).padStart(2, '0')}m`;
+        }
+<!-- ... existing code ... -->
+        // ==================== 3. MINHAS FICS, ANOTAÇÕES, MAPA MENTAL & VOCABULÁRIO ====================
+        function switchFicSubtab(sub) {
+            ['list', 'notes', 'mindmap', 'vocab'].forEach(s => {
+                document.getElementById(`fic-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`ficsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            if (sub === 'notes') renderFicRichNotes();
+            if (sub === 'mindmap') renderMindmap();
+        }
+
+        function saveFicRichNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('fic-rnote-id').value;
+            const title = document.getElementById('fic-rnote-title').value.trim();
+            const ficId = document.getElementById('fic-rnote-fic').value || 'general';
+            const html = sanitizeRichHTML(document.getElementById('fic-rnote-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva algo na anotação antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (id) {
+                const idx = state.ficRichNotes.findIndex(n => n.id === id);
+                if (idx !== -1) state.ficRichNotes[idx] = { ...state.ficRichNotes[idx], title, ficId, html, updatedAt: today };
+            } else {
+                state.ficRichNotes.unshift({ id: 'frn-' + Date.now(), ficId, title, html, updatedAt: today });
+            }
+            resetFicRichNoteForm();
+            renderFicRichNotes();
+            saveState(true);
+        }
+
+        function editFicRichNote(id) {
+            const n = state.ficRichNotes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('fic-rnote-id').value = n.id;
+            document.getElementById('fic-rnote-title').value = n.title;
+            document.getElementById('fic-rnote-fic').value = n.ficId || 'general';
+            document.getElementById('fic-rnote-editor').innerHTML = n.html || '';
+            document.getElementById('fic-rnote-cancel-btn').classList.remove('hidden');
+            document.getElementById('fic-rnote-title').focus();
+        }
+
+        function resetFicRichNoteForm() {
+            document.getElementById('fic-rnote-id').value = '';
+            document.getElementById('fic-rnote-title').value = '';
+            document.getElementById('fic-rnote-editor').innerHTML = '';
+            document.getElementById('fic-rnote-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteFicRichNote(id) {
+            state.ficRichNotes = state.ficRichNotes.filter(n => n.id !== id);
+            renderFicRichNotes();
+            saveState(true);
+        }
+
+        function renderFicRichNotes() {
+            const selForm = document.getElementById('fic-rnote-fic');
+            const selFilter = document.getElementById('fic-rnote-filter');
+            if (!selForm || !selFilter) return;
+
+            const prevFormVal = selForm.value;
+            const prevFilterVal = selFilter.value || 'ALL';
+            const ficOpts = state.myFics.map(f => `<option value="${f.id}">${esc(f.title)}</option>`).join('');
+
+            selForm.innerHTML = `<option value="general">✨ Ideia Geral (Todas as fics)</option>${ficOpts}`;
+            if (prevFormVal) selForm.value = prevFormVal;
+
+            selFilter.innerHTML = `<option value="ALL">Todas as Anotações</option><option value="general">✨ Ideias Gerais</option>${ficOpts}`;
+            selFilter.value = prevFilterVal;
+
+            const filterVal = selFilter.value;
+            const notes = (state.ficRichNotes || []).filter(n => filterVal === 'ALL' || n.ficId === filterVal);
+            document.getElementById('fic-rnote-count').textContent = `${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`;
+
+            const grid = document.getElementById('fic-rnotes-grid');
+            if (notes.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação rápida encontrada. Use o editor acima para escrever ideias em negrito e itálico!</div>`;
+                return;
+            }
+
+            grid.innerHTML = notes.map(n => {
+                const fic = state.myFics.find(f => f.id === n.ficId);
+                return `
+                    <article class="journal-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge ${fic ? 'badge-blush' : 'badge-lavender'}">✍️ ${esc(fic ? fic.title : 'Ideia Geral')}</span>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                                <button type="button" onclick="editFicRichNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                                <button type="button" onclick="deleteFicRichNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                            </div>
+                        </div>
+                        <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.title)}</h4>
+                        <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                    </article>
+                `;
+            }).join('');
+        }
+<!-- ... existing code ... -->
+        function loadSynonymIframe() {
+            const q = (document.getElementById('synonym-search-input')?.value || '').trim();
+            const url = q ? `https://www.sinonimos.com.br/${slugifyPt(q)}/` : 'https://www.sinonimos.com.br/';
+            const wrap = document.getElementById('synonym-iframe-wrap');
+            const frame = document.getElementById('synonym-iframe');
+            wrap.classList.remove('hidden');
+            frame.src = url;
+        }
+
+        // ==================== NOVA ABA: IDIOMAS ====================
+        function switchLangSubtab(sub) {
+            ['notes', 'words', 'alpha', 'study'].forEach(s => {
+                document.getElementById(`lang-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`langsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            renderLanguages();
+        }
+
+        function addNewLanguage(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-lang-name').value.trim();
+            const flag = document.getElementById('new-lang-flag').value.trim() || '🌍';
+            const id = 'lang-' + Date.now();
+            state.languages.push({ id, name, flag });
+            activeLangId = id;
+            document.getElementById('new-lang-name').value = '';
+            closeModal('modal-new-lang');
+            renderLanguages();
+            saveState(true);
+        }
+
+        function renderLanguages() {
+            const langs = state.languages || [];
+            if (!langs.some(l => l.id === activeLangId) && langs.length > 0) {
+                activeLangId = langs[0].id;
+            }
+            const currentLang = langs.find(l => l.id === activeLangId) || { id: 'lang-en', name: 'Inglês', flag: '🇺🇸' };
+
+            const strip = document.getElementById('lang-selector-strip');
+            if (strip) {
+                strip.innerHTML = langs.map(l => `
+                    <button type="button" onclick="activeLangId='${l.id}'; renderLanguages();" class="notebook-tab ${l.id === activeLangId ? 'active' : ''}">
+                        <span>${esc(l.flag)}</span>
+                        <span>${esc(l.name)}</span>
+                    </button>
+                `).join('');
+            }
+
+            const titleBadge = document.getElementById('lang-notes-title-badge');
+            if (titleBadge) titleBadge.textContent = `${currentLang.flag} ${currentLang.name}`;
+
+            const lstudyDate = document.getElementById('lstudy-date');
+            if (lstudyDate && !lstudyDate.value) lstudyDate.value = new Date().toISOString().split('T')[0];
+
+            renderLangNotes();
+            renderLangWords();
+            renderLangSymbols();
+            renderLangStudy();
+        }
+
+        function saveLangNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('lang-note-id').value;
+            const topic = document.getElementById('lang-note-topic').value.trim();
+            const cat = document.getElementById('lang-note-cat').value;
+            const html = sanitizeRichHTML(document.getElementById('lang-note-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva sua anotação antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (id) {
+                const idx = state.langNotes.findIndex(n => n.id === id);
+                if (idx !== -1) state.langNotes[idx] = { ...state.langNotes[idx], topic, cat, html, updatedAt: today };
+            } else {
+                state.langNotes.unshift({ id: 'ln-' + Date.now(), langId: activeLangId, topic, cat, html, updatedAt: today });
+            }
+            resetLangNoteForm();
+            renderLangNotes();
+            saveState(true);
+        }
+
+        function editLangNote(id) {
+            const n = state.langNotes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('lang-note-id').value = n.id;
+            document.getElementById('lang-note-topic').value = n.topic;
+            document.getElementById('lang-note-cat').value = n.cat;
+            document.getElementById('lang-note-editor').innerHTML = n.html || '';
+            document.getElementById('lang-note-cancel-btn').classList.remove('hidden');
+        }
+
+        function resetLangNoteForm() {
+            document.getElementById('lang-note-id').value = '';
+            document.getElementById('lang-note-topic').value = '';
+            document.getElementById('lang-note-editor').innerHTML = '';
+            document.getElementById('lang-note-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteLangNote(id) {
+            state.langNotes = state.langNotes.filter(n => n.id !== id);
+            renderLangNotes();
+            saveState(true);
+        }
+
+        function renderLangNotes() {
+            const grid = document.getElementById('lang-notes-grid');
+            if (!grid) return;
+            const list = (state.langNotes || []).filter(n => n.langId === activeLangId);
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação de gramática ou regra neste idioma ainda 🌍</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(n => `
+                <article class="journal-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                        <span class="badge badge-lavender">${esc(n.cat)}</span>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                            <button type="button" onclick="editLangNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                            <button type="button" onclick="deleteLangNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.topic)}</h4>
+                    <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                </article>
+            `).join('');
+        }
+
+        function setLangWordTheme(theme) {
+            activeLangWordTheme = theme;
+            document.querySelectorAll('[data-lw-theme]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lwTheme === theme);
+            });
+            renderLangWords();
+        }
+
+        function addLangWord(e) {
+            e.preventDefault();
+            state.langWords.unshift({
+                id: 'lw-' + Date.now(),
+                langId: activeLangId,
+                word: document.getElementById('lw-word').value.trim(),
+                meaning: document.getElementById('lw-meaning').value.trim(),
+                theme: document.getElementById('lw-theme').value,
+                example: document.getElementById('lw-example').value.trim()
+            });
+            document.getElementById('lw-word').value = '';
+            document.getElementById('lw-meaning').value = '';
+            document.getElementById('lw-example').value = '';
+            renderLangWords();
+            saveState(true);
+        }
+
+        function deleteLangWord(id) {
+            state.langWords = state.langWords.filter(w => w.id !== id);
+            renderLangWords();
+            saveState(true);
+        }
+
+        function renderLangWords() {
+            const grid = document.getElementById('lang-words-grid');
+            if (!grid) return;
+            const q = (document.getElementById('lw-search')?.value || '').toLowerCase().trim();
+            const list = (state.langWords || []).filter(w => {
+                if (w.langId !== activeLangId) return false;
+                if (activeLangWordTheme !== 'ALL' && w.theme !== activeLangWordTheme) return false;
+                if (q && !`${w.word} ${w.meaning} ${w.example || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma palavra cadastrada neste tema ainda 💬</div>`;
+                return;
+            }
+
+            const badgeColors = { 'Cotidiano': 'badge-mint', 'Viagens': 'badge-sky', 'Trabalho': 'badge-lavender', 'Escola': 'badge-peach', 'Outros': 'badge-butter' };
+            grid.innerHTML = list.map(w => `
+                <div class="card stack" style="gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge ${badgeColors[w.theme] || 'badge-blush'}">${esc(w.theme)}</span>
+                        <button type="button" onclick="deleteLangWord('${w.id}')" style="color: var(--danger); font-weight: 800;">✕</button>
+                    </div>
+                    <strong style="font-size: 1.05rem;">${esc(w.word)}</strong>
+                    <div style="font-size: 0.85rem; color: var(--text-main);">${esc(w.meaning)}</div>
+                    ${w.example ? `<div style="font-size: 0.78rem; font-style: italic; color: var(--text-muted); background: var(--bg-soft); padding: 7px 10px; border-radius: 10px;">"${esc(w.example)}"</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function addLangSymbol(e) {
+            e.preventDefault();
+            state.langSymbols.push({
+                id: 'ls-' + Date.now(),
+                langId: activeLangId,
+                kind: document.getElementById('ls-kind').value,
+                char: document.getElementById('ls-char').value.trim(),
+                sound: document.getElementById('ls-sound').value.trim(),
+                example: document.getElementById('ls-example').value.trim()
+            });
+            document.getElementById('ls-char').value = '';
+            document.getElementById('ls-sound').value = '';
+            document.getElementById('ls-example').value = '';
+            renderLangSymbols();
+            saveState(true);
+        }
+
+        function deleteLangSymbol(id) {
+            state.langSymbols = state.langSymbols.filter(s => s.id !== id);
+            renderLangSymbols();
+            saveState(true);
+        }
+
+        function renderLangSymbols() {
+            const alphaGrid = document.getElementById('lang-alphabet-grid');
+            const numGrid = document.getElementById('lang-numbers-grid');
+            if (!alphaGrid || !numGrid) return;
+
+            const symbols = (state.langSymbols || []).filter(s => s.langId === activeLangId);
+            const alphaList = symbols.filter(s => s.kind !== 'number');
+            const numList = symbols.filter(s => s.kind === 'number');
+
+            const renderCards = (arr, emptyMsg) => arr.length === 0
+                ? `<div class="empty-box" style="grid-column: 1 / -1;">${emptyMsg}</div>`
+                : arr.map(s => `
+                    <div class="alpha-card">
+                        <button type="button" onclick="deleteLangSymbol('${s.id}')" style="position: absolute; top: 6px; right: 8px; font-size: 0.7rem; color: var(--danger); font-weight: 800;">✕</button>
+                        <div class="alpha-glyph">${esc(s.char)}</div>
+                        <div class="alpha-sound">${esc(s.sound)}</div>
+                        ${s.example ? `<div class="alpha-ex">${esc(s.example)}</div>` : ''}
+                    </div>
+                `).join('');
+
+            alphaGrid.innerHTML = renderCards(alphaList, 'Nenhuma letra ou caractere cadastrado neste idioma ainda.');
+            numGrid.innerHTML = renderCards(numList, 'Nenhum número cadastrado neste idioma ainda.');
+        }
+
+        function addLangStudySession(e) {
+            e.preventDefault();
+            state.langStudyLogs.unshift({
+                id: 'lsl-' + Date.now(),
+                langId: activeLangId,
+                date: document.getElementById('lstudy-date').value,
+                minutes: parseInt(document.getElementById('lstudy-mins').value, 10) || 0,
+                topic: document.getElementById('lstudy-topic').value.trim()
+            });
+            document.getElementById('lstudy-mins').value = '';
+            document.getElementById('lstudy-topic').value = '';
+            renderLangStudy();
+            saveState(true);
+        }
+
+        function deleteLangStudySession(id) {
+            state.langStudyLogs = state.langStudyLogs.filter(s => s.id !== id);
+            renderLangStudy();
+            saveState(true);
+        }
+
+        function renderLangStudy() {
+            const logs = (state.langStudyLogs || []).filter(s => s.langId === activeLangId)
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const totalMins = logs.reduce((acc, s) => acc + (parseInt(s.minutes, 10) || 0), 0);
+            const uniqueDays = new Set(logs.map(s => s.date).filter(Boolean)).size;
+            const avgMins = logs.length > 0 ? Math.round(totalMins / logs.length) : 0;
+
+            document.getElementById('lang-study-total-time').textContent = formatMinutesToHours(totalMins);
+            document.getElementById('lang-study-total-sessions').textContent = `${logs.length} ${logs.length === 1 ? 'sessão registrada' : 'sessões registradas'}`;
+            document.getElementById('lang-study-days').textContent = `${uniqueDays} ${uniqueDays === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('lang-study-avg').textContent = `${avgMins} min`;
+
+            const listEl = document.getElementById('lang-study-list');
+            if (!listEl) return;
+            if (logs.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhuma sessão de estudo registrada neste idioma ainda ⏱️</div>`;
+                return;
+            }
+            listEl.innerHTML = logs.map(s => `
+                <div class="exam-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span class="badge badge-lavender">📅 ${formatDateSimple(s.date)}</span>
+                        <span class="badge badge-mint">⏱️ ${s.minutes} min</span>
+                        <strong style="font-size: 0.88rem;">${esc(s.topic)}</strong>
+                    </div>
+                    <button type="button" onclick="deleteLangStudySession('${s.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 4. CONTROLE FINANCEIRO ====================
+        function openFinanceModal() {
+<!-- ... existing code ... -->
+        // ==================== 6. FACULDADE ====================
+        function switchCollegeSubtab(sub) {
+            ['overview', 'notes', 'study'].forEach(s => {
+                document.getElementById(`college-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`colsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            if (sub === 'notes') renderCollegeNotes();
+            if (sub === 'study') renderCollegeStudy();
+        }
+
+        function updateSemester(val) {
+            state.college.semester = val.trim() || '2026.2';
+            saveState(true);
+        }
+<!-- ... existing code ... -->
+            if (exams.length === 0) {
+                exList.innerHTML = `<div class="empty-box">Nenhuma prova ou trabalho agendado ainda 📅</div>`;
+            } else {
+                exList.innerHTML = exams.map(ex => `
+                    <div class="exam-row ${ex.done ? 'done' : ''}">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleExamDone('${ex.id}')" style="width: 18px; height: 18px; accent-color: var(--mint-deep);">
+                            <div>
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                                    <span class="badge ${ex.type === 'Prova' ? 'badge-blush' : 'badge-lavender'}">${esc(ex.type)}</span>
+                                    <strong style="font-size: 0.9rem;">${esc(ex.subject)}</strong>
+                                    <span class="badge badge-butter">📅 ${formatDateSimple(ex.date)}</span>
+                                </div>
+                                ${ex.topic ? `<div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">${esc(ex.topic)}</div>` : ''}
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteExam('${ex.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            renderCollegeNotes();
+            renderCollegeStudy();
+        }
+
+        function saveCollegeNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('col-note-id').value;
+            const title = document.getElementById('col-note-title').value.trim();
+            const subject = document.getElementById('col-note-subject').value || 'Geral';
+            const html = sanitizeRichHTML(document.getElementById('col-note-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva sua anotação da aula antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (!Array.isArray(state.college.notes)) state.college.notes = [];
+            if (id) {
+                const idx = state.college.notes.findIndex(n => n.id === id);
+                if (idx !== -1) state.college.notes[idx] = { ...state.college.notes[idx], title, subject, html, updatedAt: today };
+            } else {
+                state.college.notes.unshift({ id: 'cn-' + Date.now(), subject, title, html, updatedAt: today });
+            }
+            resetCollegeNoteForm();
+            renderCollegeNotes();
+            saveState(true);
+        }
+
+        function editCollegeNote(id) {
+            const n = (state.college.notes || []).find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('col-note-id').value = n.id;
+            document.getElementById('col-note-title').value = n.title;
+            document.getElementById('col-note-subject').value = n.subject || 'Geral';
+            document.getElementById('col-note-editor').innerHTML = n.html || '';
+            document.getElementById('col-note-cancel-btn').classList.remove('hidden');
+            document.getElementById('col-note-title').focus();
+        }
+
+        function resetCollegeNoteForm() {
+            document.getElementById('col-note-id').value = '';
+            document.getElementById('col-note-title').value = '';
+            document.getElementById('col-note-editor').innerHTML = '';
+            document.getElementById('col-note-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteCollegeNote(id) {
+            state.college.notes = (state.college.notes || []).filter(n => n.id !== id);
+            renderCollegeNotes();
+            saveState(true);
+        }
+
+        function renderCollegeNotes() {
+            const selSub = document.getElementById('col-note-subject');
+            const selFilter = document.getElementById('col-note-filter');
+            if (!selSub || !selFilter) return;
+
+            const prevSub = selSub.value;
+            const prevFilter = selFilter.value || 'ALL';
+            const subOpts = (state.college.subjects || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+
+            selSub.innerHTML = `${subOpts}<option value="Geral">Geral / Outras</option>`;
+            if (prevSub) selSub.value = prevSub;
+
+            selFilter.innerHTML = `<option value="ALL">Todas as Matérias</option>${subOpts}<option value="Geral">Geral / Outras</option>`;
+            selFilter.value = prevFilter;
+
+            const filterVal = selFilter.value;
+            const notes = (state.college.notes || []).filter(n => filterVal === 'ALL' || n.subject === filterVal);
+            document.getElementById('col-note-count').textContent = `${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`;
+
+            const grid = document.getElementById('college-notes-grid');
+            if (notes.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação de aula cadastrada ainda 🎓</div>`;
+                return;
+            }
+            grid.innerHTML = notes.map(n => `
+                <article class="journal-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span class="badge badge-sky">📘 ${esc(n.subject)}</span>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                            <button type="button" onclick="editCollegeNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                            <button type="button" onclick="deleteCollegeNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.title)}</h4>
+                    <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                </article>
+            `).join('');
+        }
+
+        function addCollegeStudySession(e) {
+            e.preventDefault();
+            if (!Array.isArray(state.college.studyLogs)) state.college.studyLogs = [];
+            state.college.studyLogs.unshift({
+                id: 'csl-' + Date.now(),
+                subject: document.getElementById('cstudy-subject').value || 'Geral',
+                date: document.getElementById('cstudy-date').value,
+                minutes: parseInt(document.getElementById('cstudy-mins').value, 10) || 0,
+                topic: document.getElementById('cstudy-topic').value.trim()
+            });
+            document.getElementById('cstudy-mins').value = '';
+            document.getElementById('cstudy-topic').value = '';
+            renderCollegeStudy();
+            saveState(true);
+        }
+
+        function deleteCollegeStudySession(id) {
+            state.college.studyLogs = (state.college.studyLogs || []).filter(s => s.id !== id);
+            renderCollegeStudy();
+            saveState(true);
+        }
+
+        function renderCollegeStudy() {
+            const subSel = document.getElementById('cstudy-subject');
+            if (subSel) {
+                const prev = subSel.value;
+                const subOpts = (state.college.subjects || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+                subSel.innerHTML = `${subOpts}<option value="Geral">Geral</option>`;
+                if (prev) subSel.value = prev;
+            }
+            const dateInput = document.getElementById('cstudy-date');
+            if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().split('T')[0];
+
+            const logs = [...(state.college.studyLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const totalMins = logs.reduce((acc, s) => acc + (parseInt(s.minutes, 10) || 0), 0);
+            const uniqueDays = new Set(logs.map(s => s.date).filter(Boolean)).size;
+
+            const bySub = {};
+            logs.forEach(s => { bySub[s.subject] = (bySub[s.subject] || 0) + (parseInt(s.minutes, 10) || 0); });
+            const topSub = Object.entries(bySub).sort((a, b) => b[1] - a[1])[0];
+
+            document.getElementById('col-study-total-time').textContent = formatMinutesToHours(totalMins);
+            document.getElementById('col-study-total-sessions').textContent = `${logs.length} ${logs.length === 1 ? 'sessão registrada' : 'sessões registradas'}`;
+            document.getElementById('col-study-days').textContent = `${uniqueDays} ${uniqueDays === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('col-study-top-sub').textContent = topSub ? topSub[0] : '—';
+            document.getElementById('col-study-top-sub-mins').textContent = topSub ? formatMinutesToHours(topSub[1]) : '0 min';
+
+            const listEl = document.getElementById('col-study-list');
+            if (!listEl) return;
+            if (logs.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhuma sessão de estudo da faculdade registrada ainda ⏱️</div>`;
+                return;
+            }
+            listEl.innerHTML = logs.map(s => `
+                <div class="exam-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span class="badge badge-sky">📘 ${esc(s.subject)}</span>
+                        <span class="badge badge-lavender">📅 ${formatDateSimple(s.date)}</span>
+                        <span class="badge badge-mint">⏱️ ${s.minutes} min</span>
+                        <strong style="font-size: 0.88rem;">${esc(s.topic)}</strong>
+                    </div>
+                    <button type="button" onclick="deleteCollegeStudySession('${s.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ==================== BACKUP JSON ====================
+<!-- ... existing code ... -->
