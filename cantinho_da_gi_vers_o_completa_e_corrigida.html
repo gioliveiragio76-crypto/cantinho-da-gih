@@ -1,0 +1,3827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantinho da Gi ✨</title>
+    <style>
+        /* ==================== PALETA PASTEL & VARIÁVEIS ==================== */
+        :root {
+            --bg-cream: #FFFDF9;
+            --bg-soft: #F9F4F6;
+            --bg-card: #FFFFFF;
+            --border-soft: #EADFE6;
+            --text-main: #433647;
+            --text-muted: #847489;
+            --blush: #FADADD;
+            --blush-deep: #E58C9B;
+            --lavender: #E6DDF7;
+            --lavender-deep: #8C74C4;
+            --mint: #D7F3E8;
+            --mint-deep: #4BA382;
+            --peach: #FDE4D2;
+            --peach-deep: #D98555;
+            --sky: #DCEEFB;
+            --sky-deep: #5B97C9;
+            --butter: #FDF0C4;
+            --danger: #D96B7B;
+            --shadow-soft: 0 8px 24px rgba(102, 78, 108, 0.07);
+        }
+
+        /* ==================== RESET & BASE ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== CABEÇALHO & ABAS ==================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(255, 253, 249, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--blush) 0%, var(--lavender) 50%, var(--mint) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 12px rgba(229, 140, 155, 0.25);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .save-pill {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--mint-deep);
+            background-color: var(--mint);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        @media (min-width: 640px) {
+            .save-pill {
+                display: inline-flex;
+            }
+        }
+
+        .save-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--mint-deep);
+        }
+
+        .tabs-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 0 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background-color: var(--bg-soft);
+            border: 1px solid transparent;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: var(--lavender);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--blush), var(--lavender));
+            color: var(--text-main);
+            border-color: var(--border-soft);
+            box-shadow: 0 3px 10px rgba(140, 116, 196, 0.16);
+        }
+
+        /* ==================== LAYOUT & COMPONENTES ==================== */
+        .main-content {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 24px 16px 56px;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .section-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 680px) {
+            .grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 980px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (min-width: 820px) {
+            .kpi-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-box {
+            border-radius: 20px;
+            padding: 16px 18px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .kpi-blush { background-color: #FFF3F5; }
+        .kpi-lavender { background-color: #F4F0FC; }
+        .kpi-mint { background-color: #EFFBF6; }
+        .kpi-peach { background-color: #FFF5EE; }
+
+        .kpi-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .kpi-num {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 4px;
+        }
+
+        .kpi-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ==================== BOTÕES & INPUTS ==================== */
+        .btn-pastel-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--blush-deep), var(--lavender-deep));
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 9px 16px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(140, 116, 196, 0.25);
+            transition: transform 0.15s, filter 0.2s;
+        }
+
+        .btn-pastel-primary:hover {
+            filter: brightness(0.96);
+        }
+
+        .btn-pastel-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-mint {
+            background: linear-gradient(135deg, var(--mint-deep), #3B8C6E);
+        }
+
+        .btn-soft {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 8px 13px;
+            border-radius: 12px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-soft:hover {
+            background-color: var(--lavender);
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .input, .select, .textarea {
+            width: 100%;
+            background-color: #FFFDFB;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 0.86rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--lavender-deep);
+            box-shadow: 0 0 0 3px rgba(140, 116, 196, 0.14);
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        /* ==================== BADGES PASTEL ==================== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .badge-blush { background-color: var(--blush); color: #8A3B49; }
+        .badge-lavender { background-color: var(--lavender); color: #543E87; }
+        .badge-mint { background-color: var(--mint); color: #286950; }
+        .badge-peach { background-color: var(--peach); color: #8C4A22; }
+        .badge-sky { background-color: var(--sky); color: #2B5E8A; }
+        .badge-butter { background-color: var(--butter); color: #7A5E14; }
+
+        /* ==================== SUB-ABAS ==================== */
+        .subtabs-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background-color: var(--bg-soft);
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .subtab-btn {
+            padding: 7px 14px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .subtab-btn.active {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            box-shadow: 0 2px 8px rgba(102, 78, 108, 0.1);
+        }
+
+        /* ==================== EDITOR RICO (NEGRITO / ITÁLICO / DESTAQUE) ==================== */
+        .rich-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+            border-bottom: none;
+            border-radius: 14px 14px 0 0;
+            padding: 8px 10px;
+        }
+
+        .rich-btn {
+            min-width: 32px;
+            height: 30px;
+            padding: 0 9px;
+            border-radius: 8px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: background-color 0.15s, transform 0.1s;
+        }
+
+        .rich-btn:hover {
+            background-color: var(--lavender);
+        }
+
+        .rich-btn:active {
+            transform: scale(0.95);
+        }
+
+        .rich-editor {
+            min-height: 145px;
+            max-height: 340px;
+            overflow-y: auto;
+            background-color: #FFFDFB;
+            border: 1px solid var(--border-soft);
+            border-radius: 0 0 14px 14px;
+            padding: 13px 15px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .rich-editor:focus {
+            border-color: var(--lavender-deep);
+            background-color: #FFFFFF;
+        }
+
+        .rich-editor:empty::before {
+            content: attr(data-placeholder);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .rich-editor ul, .rich-preview-html ul {
+            padding-left: 20px;
+            margin: 6px 0;
+        }
+
+        .rich-preview-html mark {
+            background-color: var(--butter);
+            color: var(--text-main);
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+
+        /* ==================== COMPRINHAS ==================== */
+        .shop-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 14px 16px;
+            transition: opacity 0.2s;
+        }
+
+        .shop-item.bought {
+            background-color: #FAF9FB;
+            opacity: 0.85;
+        }
+
+        .shop-item.bought .shop-name {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* ==================== READING JOURNAL ==================== */
+        .notebooks-strip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .notebook-tab {
+            padding: 9px 15px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            color: var(--text-muted);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .notebook-tab.active {
+            background-color: var(--peach);
+            color: #703919;
+            border-color: #F0C4A8;
+        }
+
+        .journal-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stars-display {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            color: #F2B035;
+        }
+
+        /* ==================== MINHAS FICS & MAPA MENTAL ==================== */
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--bg-soft);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blush-deep), var(--lavender-deep));
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        .mindmap-board {
+            position: relative;
+            width: 100%;
+            height: 430px;
+            background-color: #FFFDFB;
+            background-image: radial-gradient(#DFD2E3 1.2px, transparent 1.2px);
+            background-size: 20px 20px;
+            border: 1px solid var(--border-soft);
+            border-radius: 20px;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .mindmap-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .mind-node {
+            position: absolute;
+            min-width: 145px;
+            max-width: 215px;
+            padding: 10px 12px;
+            border-radius: 16px;
+            border: 2px solid rgba(67, 54, 71, 0.14);
+            box-shadow: 0 6px 16px rgba(67, 54, 71, 0.1);
+            cursor: grab;
+            user-select: none;
+            z-index: 2;
+        }
+
+        .mind-node:active {
+            cursor: grabbing;
+        }
+
+        .mind-node.selected-link {
+            border-color: var(--lavender-deep);
+            box-shadow: 0 0 0 4px rgba(140, 116, 196, 0.25);
+        }
+
+        .node-blush { background-color: var(--blush); }
+        .node-lavender { background-color: var(--lavender); }
+        .node-mint { background-color: var(--mint); }
+        .node-peach { background-color: var(--peach); }
+        .node-butter { background-color: var(--butter); }
+
+        /* ==================== IDIOMAS: ALFABETO & NÚMEROS ==================== */
+        .alpha-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .alpha-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 960px) {
+            .alpha-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        .alpha-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 16px;
+            padding: 12px 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(102, 78, 108, 0.05);
+            position: relative;
+        }
+
+        .alpha-glyph {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .alpha-sound {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--lavender-deep);
+            margin-top: 4px;
+        }
+
+        .alpha-ex {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ==================== FINANCEIRO ==================== */
+        .fin-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            margin-bottom: 8px;
+        }
+
+        .fin-bar-track {
+            flex: 1;
+            height: 10px;
+            background-color: var(--bg-soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .fin-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--mint-deep), var(--sky-deep));
+            border-radius: 999px;
+        }
+
+        /* ==================== COISINHAS DA VIDA (NOTAS IPHONE) ==================== */
+        .notes-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 820px) {
+            .notes-layout {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+
+        .note-sidebar-item {
+            padding: 11px 13px;
+            border-radius: 14px;
+            border: 1px solid var(--border-soft);
+            background-color: var(--bg-card);
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            transition: all 0.15s;
+        }
+
+        .note-sidebar-item.active {
+            background-color: var(--butter);
+            border-color: #E8D284;
+        }
+
+        .checklist-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background-color: var(--bg-soft);
+        }
+
+        .checklist-row.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+
+        .mini-table th, .mini-table td {
+            border: 1px solid var(--border-soft);
+            padding: 7px 9px;
+            text-align: left;
+        }
+
+        .mini-table th {
+            background-color: var(--lavender);
+            font-weight: 800;
+        }
+
+        .mini-table input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.84rem;
+        }
+
+        /* ==================== FACULDADE ==================== */
+        .exam-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-soft);
+        }
+
+        .exam-row.done {
+            opacity: 0.65;
+            text-decoration: line-through;
+        }
+
+        /* ==================== MODAIS & TOAST ==================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: rgba(67, 54, 71, 0.45);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 48px rgba(67, 54, 71, 0.25);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 60;
+            background-color: var(--text-main);
+            color: #FFFFFF;
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 10px 26px rgba(67, 54, 71, 0.28);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 36px 16px;
+            background-color: var(--bg-soft);
+            border: 1px dashed var(--border-soft);
+            border-radius: 18px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-top">
+                <div class="brand" onclick="switchTab('shopping')">
+                    <div class="brand-badge">🌷</div>
+                    <div>
+                        <div class="brand-title">Cantinho da Gi</div>
+                        <div class="brand-sub">organização, leituras, escrita & vida ✨</div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="save-pill" title="Tudo fica salvo automaticamente neste navegador">
+                        <span class="save-dot"></span>
+                        <span>Salvo automaticamente</span>
+                    </div>
+                    <button type="button" onclick="openModal('modal-backup')" class="btn-soft" title="Exportar ou importar backup em JSON">
+                        💾 Backup
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navegação das 7 Abas -->
+            <nav class="tabs-bar">
+                <button type="button" onclick="switchTab('shopping')" id="tab-btn-shopping" class="tab-btn active">🛍️ Comprinhas</button>
+                <button type="button" onclick="switchTab('journal')" id="tab-btn-journal" class="tab-btn">📖 Reading Journal</button>
+                <button type="button" onclick="switchTab('fics')" id="tab-btn-fics" class="tab-btn">✍️ Minhas Fics</button>
+                <button type="button" onclick="switchTab('languages')" id="tab-btn-languages" class="tab-btn">🌍 Idiomas</button>
+                <button type="button" onclick="switchTab('finance')" id="tab-btn-finance" class="tab-btn">💳 Financeiro</button>
+                <button type="button" onclick="switchTab('notes')" id="tab-btn-notes" class="tab-btn">📝 Coisinhas da Vida</button>
+                <button type="button" onclick="switchTab('college')" id="tab-btn-college" class="tab-btn">🎓 Faculdade</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="main-content">
+
+        <!-- ==================== ABA 1: COMPRINHAS DO ANO ==================== -->
+        <section id="sec-shopping" class="tab-section stack">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Comprinhas do Ano 🛍️</h1>
+                    <p class="section-desc">Planeje uma comprinha por mês, marque quando comprar e acompanhe se foi física ou online.</p>
+                </div>
+                <button type="button" onclick="openShopModal()" class="btn-pastel-primary">+ Nova Comprinha</button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-box kpi-blush">
+                    <div class="kpi-title">Total Já Comprado no Ano</div>
+                    <div class="kpi-num" id="shop-kpi-bought">R$ 0,00</div>
+                    <div class="kpi-sub" id="shop-kpi-bought-count">0 itens concluídos</div>
+                </div>
+                <div class="kpi-box kpi-lavender">
+                    <div class="kpi-title">Planejado / Pendente</div>
+                    <div class="kpi-num" id="shop-kpi-pending">R$ 0,00</div>
+                    <div class="kpi-sub" id="shop-kpi-pending-count">0 desejos na fila</div>
+                </div>
+                <div class="kpi-box kpi-mint">
+                    <div class="kpi-title">Físico vs. Online</div>
+                    <div class="kpi-num" id="shop-kpi-channel" style="font-size: 1.15rem; margin-top: 8px;">0 Físicas • 0 Online</div>
+                    <div class="kpi-sub">Distribuição das compras</div>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                    <select id="shop-filter-month" onchange="renderShopping()" class="select" style="width: auto;">
+                        <option value="ALL">Todos os meses</option>
+                        <option value="Janeiro">Janeiro</option>
+                        <option value="Fevereiro">Fevereiro</option>
+                        <option value="Março">Março</option>
+                        <option value="Abril">Abril</option>
+                        <option value="Maio">Maio</option>
+                        <option value="Junho">Junho</option>
+                        <option value="Julho">Julho</option>
+                        <option value="Agosto">Agosto</option>
+                        <option value="Setembro">Setembro</option>
+                        <option value="Outubro">Outubro</option>
+                        <option value="Novembro">Novembro</option>
+                        <option value="Dezembro">Dezembro</option>
+                    </select>
+                    <select id="shop-filter-status" onchange="renderShopping()" class="select" style="width: auto;">
+                        <option value="ALL">Todos os status</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="bought">Comprados</option>
+                    </select>
+                </div>
+                <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">Dica: clique em "Marcar Comprado" quando adquirir o item ✨</span>
+            </div>
+
+            <div id="shopping-list" class="stack" style="gap: 10px;"></div>
+        </section>
+
+        <!-- ==================== ABA 2: READING JOURNAL ==================== -->
+        <section id="sec-journal" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Reading Journal 📖</h1>
+                    <p class="section-desc">Seus cadernos de leitura para fanfics do Wattpad e livros físicos.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" onclick="openModal('modal-notebook')" class="btn-soft">+ Novo Caderno</button>
+                    <button type="button" onclick="openJournalModal()" class="btn-pastel-primary">+ Registrar Leitura</button>
+                </div>
+            </div>
+
+            <div id="notebooks-strip" class="notebooks-strip"></div>
+
+            <div class="filter-row">
+                <input type="text" id="journal-search" oninput="renderJournal()" placeholder="Buscar por título, autor(a) ou comentário..." class="input" style="max-width: 320px;">
+                <select id="journal-format-filter" onchange="renderJournal()" class="select" style="width: auto;">
+                    <option value="ALL">Todos os formatos</option>
+                    <option value="Wattpad (Online)">Wattpad (Online)</option>
+                    <option value="Livro Físico">Livro Físico</option>
+                </select>
+            </div>
+
+            <div id="journal-grid" class="grid-2"></div>
+        </section>
+
+        <!-- ==================== ABA 3: MINHAS FICS ==================== -->
+        <section id="sec-fics" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Minhas Fics & Universo Criativo ✍️</h1>
+                    <p class="section-desc">Acompanhe capítulos atualizados, escreva anotações em negrito/itálico, conecte ideias e guarde palavras novas.</p>
+                </div>
+                <div class="subtabs-bar">
+                    <button type="button" onclick="switchFicSubtab('list')" id="ficsub-list" class="subtab-btn active">📚 Minhas Fanfics</button>
+                    <button type="button" onclick="switchFicSubtab('notes')" id="ficsub-notes" class="subtab-btn">🗒️ Anotações & Ideias</button>
+                    <button type="button" onclick="switchFicSubtab('mindmap')" id="ficsub-mindmap" class="subtab-btn">🧠 Mapa Mental</button>
+                    <button type="button" onclick="switchFicSubtab('vocab')" id="ficsub-vocab" class="subtab-btn">🔤 Vocabulário & Sinônimos</button>
+                </div>
+            </div>
+
+            <!-- SUB-ABA 3.1: MINHAS FANFICS -->
+            <div id="fic-panel-list" class="stack">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">Suas histórias em escrita no Wattpad (adicione novas sempre que começar outra!):</span>
+                    <button type="button" onclick="openMyFicModal()" class="btn-pastel-primary">+ Nova Fanfic</button>
+                </div>
+                <div id="my-fics-grid" class="grid-3"></div>
+            </div>
+
+            <!-- SUB-ABA 3.2: ANOTAÇÕES RÁPIDAS & IDEIAS FORMATADAS -->
+            <div id="fic-panel-notes" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Caderno de Ideias & Cenas Rápidas 🗒️</h3>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">Use <strong>Negrito</strong>, <em>Itálico</em>, Sublinhado ou Destaque para organizar cenas</span>
+                    </div>
+
+                    <form onsubmit="saveFicRichNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="fic-rnote-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Título da Anotação / Cena *</label>
+                                <input type="text" id="fic-rnote-title" required placeholder="Ex: Diálogo do reencontro no capítulo 16" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Vincular à Fanfic</label>
+                                <select id="fic-rnote-fic" class="select"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'bold')" class="rich-btn" title="Negrito"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'italic')" class="rich-btn" title="Itálico"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'underline')" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'insertUnorderedList')" class="rich-btn" title="Lista">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('fic-rnote-editor')" class="rich-btn" style="background: var(--butter);" title="Destacar trecho">🖍️ Destaque</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('fic-rnote-editor', 'removeFormat')" class="rich-btn" style="font-weight: 600; color: var(--text-muted);">Limpar</button>
+                            </div>
+                            <div id="fic-rnote-editor" class="rich-editor" contenteditable="true" data-placeholder="Escreva aqui rascunhos de cenas, falas marcantes, ideias de plot twist em negrito ou pensamentos em itálico..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="fic-rnote-cancel-btn" onclick="resetFicRichNoteForm()" class="btn-soft hidden">Cancelar Edição</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <label class="field-label" style="margin: 0;">Filtrar por Fanfic:</label>
+                        <select id="fic-rnote-filter" onchange="renderFicRichNotes()" class="select" style="width: auto;"></select>
+                    </div>
+                    <span id="fic-rnote-count" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">0 anotações</span>
+                </div>
+
+                <div id="fic-rnotes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA 3.3: MAPA MENTAL DE IDEIAS -->
+            <div id="fic-panel-mindmap" class="stack hidden">
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <label class="field-label" style="margin: 0;">Fanfic:</label>
+                        <select id="mindmap-fic-select" onchange="renderMindmap()" class="select" style="width: auto;"></select>
+                        <input type="text" id="mindmap-new-text" placeholder="Nova ideia, cena ou arco..." class="input" style="width: 210px;">
+                        <select id="mindmap-new-color" class="select" style="width: auto;">
+                            <option value="node-blush">Rosa Blush</option>
+                            <option value="node-lavender">Lavanda</option>
+                            <option value="node-mint">Menta</option>
+                            <option value="node-peach">Pêssego</option>
+                            <option value="node-butter">Amarelo Pastel</option>
+                        </select>
+                        <button type="button" onclick="addMindNode()" class="btn-pastel-primary">+ Adicionar Ideia</button>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <button type="button" id="connect-mode-btn" onclick="toggleConnectMode()" class="btn-soft">🔗 Conectar Ideias: OFF</button>
+                    </div>
+                </div>
+                <p style="font-size: 0.78rem; color: var(--text-muted);">
+                    Arraste os cartões livremente pelo quadro. Para ligar duas ideias com uma linha, ative <strong>"Conectar Ideias"</strong> e clique em dois cartões seguidos.
+                </p>
+                <div id="mindmap-board" class="mindmap-board">
+                    <svg id="mindmap-svg" class="mindmap-svg"></svg>
+                </div>
+            </div>
+
+            <!-- SUB-ABA 3.4: VOCABULÁRIO & SINÔNIMOS -->
+            <div id="fic-panel-vocab" class="grid-2 hidden" style="align-items: start;">
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Meu Caderno de Palavras 📚</h3>
+                    <form onsubmit="addVocabWord(event)" class="stack" style="gap: 10px; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Palavra Nova *</label>
+                                <input type="text" id="vocab-word" required placeholder="Ex: Efêmero" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Categoria / Tom</label>
+                                <input type="text" id="vocab-tone" placeholder="Ex: Poético, Angst, Romance" class="input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="field-label">Significado *</label>
+                            <input type="text" id="vocab-meaning" required placeholder="Ex: Que dura pouco tempo; passageiro." class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Exemplo de frase (Opcional)</label>
+                            <input type="text" id="vocab-example" placeholder="Ex: Aquele sorriso efêmero aqueceu seu coração." class="input">
+                        </div>
+                        <button type="submit" class="btn-pastel-primary">+ Guardar Palavra</button>
+                    </form>
+
+                    <input type="text" id="vocab-search" oninput="renderVocab()" placeholder="Filtrar palavras salvas..." class="input">
+                    <div id="vocab-list" class="stack" style="gap: 8px; max-height: 360px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Dicionário de Sinônimos 🔍</h3>
+                    <p style="font-size: 0.82rem; color: var(--text-muted);">
+                        Digite uma palavra para consultar sinônimos sem sair do seu cantinho (ou abra diretamente no Sinônimos.com.br):
+                    </p>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="synonym-search-input" onkeydown="if(event.key==='Enter') searchSynonymOnline()" placeholder="Ex: olhar, chorar, bonito..." class="input">
+                        <button type="button" onclick="searchSynonymOnline()" class="btn-pastel-primary" style="white-space: nowrap;">Buscar ↗</button>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button type="button" onclick="loadSynonymIframe()" class="btn-soft">Abrir painel interno</button>
+                        <a href="https://www.sinonimos.com.br/" target="_blank" rel="noopener noreferrer" class="btn-soft">Abrir Sinônimos.com.br ↗</a>
+                    </div>
+                    <div id="synonym-iframe-wrap" class="hidden" style="border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; height: 340px;">
+                        <iframe id="synonym-iframe" src="about:blank" style="width: 100%; height: 100%; border: none;" title="Dicionário de Sinônimos"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABA 4: IDIOMAS ==================== -->
+        <section id="sec-languages" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Estudo de Idiomas 🌍</h1>
+                    <p class="section-desc">Organize suas anotações, palavras por tema, alfabeto, números e tempo de estudo de cada idioma.</p>
+                </div>
+                <button type="button" onclick="openModal('modal-new-lang')" class="btn-pastel-primary">+ Novo Idioma</button>
+            </div>
+
+            <div id="lang-selector-strip" class="notebooks-strip"></div>
+
+            <div class="subtabs-bar">
+                <button type="button" onclick="switchLangSubtab('notes')" id="langsub-notes" class="subtab-btn active">🗒️ Anotações</button>
+                <button type="button" onclick="switchLangSubtab('words')" id="langsub-words" class="subtab-btn">💬 Palavras por Tema</button>
+                <button type="button" onclick="switchLangSubtab('alpha')" id="langsub-alpha" class="subtab-btn">🔤 Alfabeto & Números</button>
+                <button type="button" onclick="switchLangSubtab('study')" id="langsub-study" class="subtab-btn">⏱️ Controle de Estudos</button>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 1: ANOTAÇÕES FORMATADAS -->
+            <div id="lang-panel-notes" class="stack">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Caderno de Gramática & Regras (<span id="lang-notes-title-badge">Inglês</span>)</h3>
+                        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Destaque regras em <strong>Negrito</strong> e exemplos em <em>Itálico</em></span>
+                    </div>
+
+                    <form onsubmit="saveLangNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="lang-note-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Assunto / Regra *</label>
+                                <input type="text" id="lang-note-topic" required placeholder="Ex: Verbos no passado ou Partículas básicas" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Categoria</label>
+                                <select id="lang-note-cat" class="select">
+                                    <option value="Gramática">Gramática</option>
+                                    <option value="Pronúncia">Pronúncia</option>
+                                    <option value="Expressões">Expressões & Gírias</option>
+                                    <option value="Cultura & Dicas">Cultura & Dicas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'bold')" class="rich-btn" title="Negrito"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'italic')" class="rich-btn" title="Itálico"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'underline')" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('lang-note-editor', 'insertUnorderedList')" class="rich-btn" title="Lista">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('lang-note-editor')" class="rich-btn" style="background: var(--butter);">🖍️ Destaque</button>
+                            </div>
+                            <div id="lang-note-editor" class="rich-editor" contenteditable="true" data-placeholder="Anote explicações, estruturas de frases, exceções e exemplos com tradução..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="lang-note-cancel-btn" onclick="resetLangNoteForm()" class="btn-soft hidden">Cancelar</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="lang-notes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 2: PALAVRAS POR TEMA -->
+            <div id="lang-panel-words" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Adicionar Nova Palavra / Expressão 💬</h3>
+                    <form onsubmit="addLangWord(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Palavra no Idioma *</label>
+                            <input type="text" id="lw-word" required placeholder="Ex: Wanderlust / 여권" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tradução / Significado *</label>
+                            <input type="text" id="lw-meaning" required placeholder="Ex: Vontade de viajar / Passaporte" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tema</label>
+                            <select id="lw-theme" class="select">
+                                <option value="Cotidiano">🏠 Cotidiano</option>
+                                <option value="Viagens">✈️ Viagens</option>
+                                <option value="Trabalho">💼 Trabalho</option>
+                                <option value="Escola">🎒 Escola</option>
+                                <option value="Outros">✨ Outros</option>
+                            </select>
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="lw-example" placeholder="Pronúncia ou frase de exemplo (Opcional)" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary">+ Guardar Palavra</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                        <button type="button" onclick="setLangWordTheme('ALL')" data-lw-theme="ALL" class="tab-btn active" style="padding: 6px 12px; font-size: 0.76rem;">Todos os Temas</button>
+                        <button type="button" onclick="setLangWordTheme('Cotidiano')" data-lw-theme="Cotidiano" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">🏠 Cotidiano</button>
+                        <button type="button" onclick="setLangWordTheme('Viagens')" data-lw-theme="Viagens" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">✈️ Viagens</button>
+                        <button type="button" onclick="setLangWordTheme('Trabalho')" data-lw-theme="Trabalho" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">💼 Trabalho</button>
+                        <button type="button" onclick="setLangWordTheme('Escola')" data-lw-theme="Escola" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">🎒 Escola</button>
+                        <button type="button" onclick="setLangWordTheme('Outros')" data-lw-theme="Outros" class="tab-btn" style="padding: 6px 12px; font-size: 0.76rem;">✨ Outros</button>
+                    </div>
+                    <input type="text" id="lw-search" oninput="renderLangWords()" placeholder="Buscar palavra..." class="input" style="max-width: 220px;">
+                </div>
+
+                <div id="lang-words-grid" class="grid-3"></div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 3: ALFABETO & NÚMEROS -->
+            <div id="lang-panel-alpha" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Adicionar Letra, Caractere ou Número 🔤</h3>
+                    <form onsubmit="addLangSymbol(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Tipo</label>
+                            <select id="ls-kind" class="select">
+                                <option value="alphabet">Alfabeto / Caractere</option>
+                                <option value="number">Número / Contagem</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">Letra / Caractere / Número *</label>
+                            <input type="text" id="ls-char" required placeholder="Ex: 아, Ñ, 10, 하나" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Som / Pronúncia *</label>
+                            <input type="text" id="ls-sound" required placeholder="Ex: 'a' / 'enhe' / 'dez (hana)'" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="ls-example" placeholder="Exemplo de uso ou dica de escrita (Opcional)" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary">+ Adicionar Cartão</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="stack" style="gap: 10px;">
+                    <h3 style="font-size: 0.96rem; font-weight: 800;">Alfabeto, Caracteres & Sons ✨</h3>
+                    <div id="lang-alphabet-grid" class="alpha-grid"></div>
+                </div>
+
+                <div class="stack" style="gap: 10px;">
+                    <h3 style="font-size: 0.96rem; font-weight: 800;">Números & Contagem 🔢</h3>
+                    <div id="lang-numbers-grid" class="alpha-grid"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA IDIOMAS 4: CONTROLE DE ESTUDOS DE IDIOMAS -->
+            <div id="lang-panel-study" class="stack hidden">
+                <div class="kpi-grid">
+                    <div class="kpi-box kpi-lavender">
+                        <div class="kpi-title">Tempo Total Estudado</div>
+                        <div class="kpi-num" id="lang-study-total-time">0h 00m</div>
+                        <div class="kpi-sub" id="lang-study-total-sessions">0 sessões registradas</div>
+                    </div>
+                    <div class="kpi-box kpi-mint">
+                        <div class="kpi-title">Dias Estudados</div>
+                        <div class="kpi-num" id="lang-study-days">0 dias</div>
+                        <div class="kpi-sub">Constância no idioma</div>
+                    </div>
+                    <div class="kpi-box kpi-blush">
+                        <div class="kpi-title">Média por Sessão</div>
+                        <div class="kpi-num" id="lang-study-avg">0 min</div>
+                        <div class="kpi-sub">Ritmo de estudo</div>
+                    </div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Registrar Sessão de Estudo ⏱️</h3>
+                    <form onsubmit="addLangStudySession(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Data do Estudo *</label>
+                            <input type="date" id="lstudy-date" required class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tempo Estudado (minutos) *</label>
+                            <input type="number" min="1" max="720" id="lstudy-mins" required placeholder="Ex: 45" class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">O que você estudou? *</label>
+                            <input type="text" id="lstudy-topic" required placeholder="Ex: Vocabulário de viagens + escuta" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn-pastel-primary btn-mint">+ Registrar Estudo</button>
+                        </div>
+                    </form>
+
+                    <div id="lang-study-list" class="stack" style="gap: 8px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABA 5: CONTROLE FINANCEIRO ==================== -->
+        <section id="sec-finance" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Controle Financeiro 💳</h1>
+                    <p class="section-desc">Organize seus gastos por banco, categoria e mês sem depender de extrato confuso.</p>
+                </div>
+                <button type="button" onclick="openFinanceModal()" class="btn-pastel-primary btn-mint">+ Novo Gasto</button>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-box kpi-mint">
+                    <div class="kpi-title">Total Gasto no Ano</div>
+                    <div class="kpi-num" id="fin-kpi-year">R$ 0,00</div>
+                    <div class="kpi-sub" id="fin-kpi-count">0 lançamentos</div>
+                </div>
+                <div class="kpi-box kpi-peach">
+                    <div class="kpi-title" id="fin-kpi-month-label">Gasto no Mês Filtrado</div>
+                    <div class="kpi-num" id="fin-kpi-month">R$ 0,00</div>
+                    <div class="kpi-sub">Resumo do período</div>
+                </div>
+                <div class="kpi-box kpi-lavender">
+                    <div class="kpi-title">Banco / Cartão Mais Usado</div>
+                    <div class="kpi-num" id="fin-kpi-topbank" style="font-size: 1.25rem; margin-top: 8px;">—</div>
+                    <div class="kpi-sub" id="fin-kpi-topbank-val">R$ 0,00</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="field-label" style="margin-bottom: 12px;">Gastos por Mês no Ano</div>
+                    <div id="fin-month-bars"></div>
+                </div>
+                <div class="card">
+                    <div class="field-label" style="margin-bottom: 12px;">Gastos por Banco / Cartão</div>
+                    <div id="fin-bank-bars"></div>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <select id="fin-filter-month" onchange="renderFinance()" class="select" style="width: auto;">
+                        <option value="ALL">Todos os meses</option>
+                        <option value="Janeiro">Janeiro</option>
+                        <option value="Fevereiro">Fevereiro</option>
+                        <option value="Março">Março</option>
+                        <option value="Abril">Abril</option>
+                        <option value="Maio">Maio</option>
+                        <option value="Junho">Junho</option>
+                        <option value="Julho">Julho</option>
+                        <option value="Agosto">Agosto</option>
+                        <option value="Setembro">Setembro</option>
+                        <option value="Outubro">Outubro</option>
+                        <option value="Novembro">Novembro</option>
+                        <option value="Dezembro">Dezembro</option>
+                    </select>
+                    <select id="fin-filter-bank" onchange="renderFinance()" class="select" style="width: auto;">
+                        <option value="ALL">Todos os bancos</option>
+                        <option value="Nubank">Nubank</option>
+                        <option value="Itaú">Itaú</option>
+                        <option value="Inter">Inter</option>
+                        <option value="Bradesco">Bradesco</option>
+                        <option value="Santander">Santander</option>
+                        <option value="Dinheiro / Pix">Dinheiro / Pix</option>
+                    </select>
+                </div>
+                <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">Separado das comprinhas para total clareza ✨</span>
+            </div>
+
+            <div id="finance-list" class="stack" style="gap: 10px;"></div>
+        </section>
+
+        <!-- ==================== ABA 6: COISINHAS DA VIDA ==================== -->
+        <section id="sec-notes" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Coisinhas da Vida 📝</h1>
+                    <p class="section-desc">Seu bloco de notas estilo iPhone para listas de tarefas, ideias e tabelas livres.</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" onclick="createNote('text')" class="btn-soft">+ Nota Livre</button>
+                    <button type="button" onclick="createNote('checklist')" class="btn-soft">+ Checklist</button>
+                    <button type="button" onclick="createNote('table')" class="btn-pastel-primary">+ Tabela Rápida</button>
+                </div>
+            </div>
+
+            <div class="notes-layout">
+                <div id="notes-sidebar" class="stack" style="gap: 8px;"></div>
+                <div id="note-editor-area" class="card"></div>
+            </div>
+        </section>
+
+        <!-- ==================== ABA 7: FACULDADE ==================== -->
+        <section id="sec-college" class="tab-section stack hidden">
+            <div class="section-top">
+                <div>
+                    <h1 class="section-heading">Faculdade 🎓</h1>
+                    <p class="section-desc">Gerencie semestre, matérias, provas, anotações em negrito/itálico e suas horas de estudo.</p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--bg-card); border: 1px solid var(--border-soft); padding: 6px 12px; border-radius: 12px;">
+                        <span style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted);">Semestre:</span>
+                        <input type="text" id="college-semester-input" onchange="updateSemester(this.value)" style="width: 72px; border: none; background: transparent; font-weight: 800; font-size: 0.85rem; outline: none;">
+                    </div>
+                    <button type="button" onclick="openSubjectModal()" class="btn-soft">+ Matéria</button>
+                    <button type="button" onclick="openExamModal()" class="btn-pastel-primary">+ Prova / Trabalho</button>
+                </div>
+            </div>
+
+            <div class="subtabs-bar">
+                <button type="button" onclick="switchCollegeSubtab('overview')" id="colsub-overview" class="subtab-btn active">📚 Matérias & Provas</button>
+                <button type="button" onclick="switchCollegeSubtab('notes')" id="colsub-notes" class="subtab-btn">🗒️ Anotações das Aulas</button>
+                <button type="button" onclick="switchCollegeSubtab('study')" id="colsub-study" class="subtab-btn">⏱️ Controle de Estudos</button>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 1: MATÉRIAS & PROVAS -->
+            <div id="college-panel-overview" class="stack">
+                <div>
+                    <h3 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 12px;">Matérias do Semestre</h3>
+                    <div id="college-subjects-grid" class="grid-3"></div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 0.95rem; font-weight: 800;">Cronograma de Provas & Entregas 📅</h3>
+                        <span id="college-exams-count" style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700;">0 avaliações</span>
+                    </div>
+                    <div id="college-exams-list" class="stack" style="gap: 10px;"></div>
+                </div>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 2: ANOTAÇÕES DAS AULAS -->
+            <div id="college-panel-notes" class="stack hidden">
+                <div class="card stack" style="gap: 12px;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                        <h3 style="font-size: 1rem; font-weight: 800;">Resumos & Anotações das Aulas 🗒️</h3>
+                        <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 700;">Destaque conceitos em <strong>Negrito</strong>, <em>Itálico</em> ou marca-texto</span>
+                    </div>
+
+                    <form onsubmit="saveCollegeNote(event)" class="stack" style="gap: 10px;">
+                        <input type="hidden" id="col-note-id">
+                        <div class="grid-2">
+                            <div>
+                                <label class="field-label">Título da Aula / Resumo *</label>
+                                <input type="text" id="col-note-title" required placeholder="Ex: Resumo Aula 04 — Conceitos Principais" class="input">
+                            </div>
+                            <div>
+                                <label class="field-label">Matéria</label>
+                                <select id="col-note-subject" class="select"></select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="rich-toolbar">
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'bold')" class="rich-btn" title="Negrito"><strong>B</strong></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'italic')" class="rich-btn" title="Itálico"><em>I</em></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'underline')" class="rich-btn" title="Sublinhado"><u>U</u></button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'insertUnorderedList')" class="rich-btn" title="Lista">• Lista</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichHighlight('col-note-editor')" class="rich-btn" style="background: var(--butter);">🖍️ Destaque</button>
+                                <button type="button" onmousedown="event.preventDefault(); execRichCmd('col-note-editor', 'removeFormat')" class="rich-btn" style="font-weight: 600; color: var(--text-muted);">Limpar</button>
+                            </div>
+                            <div id="col-note-editor" class="rich-editor" contenteditable="true" data-placeholder="Escreva aqui o conteúdo da aula, citações em itálico, definições importantes em negrito..."></div>
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                            <button type="button" id="col-note-cancel-btn" onclick="resetCollegeNoteForm()" class="btn-soft hidden">Cancelar Edição</button>
+                            <button type="submit" class="btn-pastel-primary">💾 Salvar Anotação</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="filter-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <label class="field-label" style="margin: 0;">Filtrar por Matéria:</label>
+                        <select id="col-note-filter" onchange="renderCollegeNotes()" class="select" style="width: auto;"></select>
+                    </div>
+                    <span id="col-note-count" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">0 anotações</span>
+                </div>
+
+                <div id="college-notes-grid" class="grid-2"></div>
+            </div>
+
+            <!-- SUB-ABA FACULDADE 3: CONTROLE DE ESTUDOS DA FACULDADE -->
+            <div id="college-panel-study" class="stack hidden">
+                <div class="kpi-grid">
+                    <div class="kpi-box kpi-peach">
+                        <div class="kpi-title">Tempo Total Estudado</div>
+                        <div class="kpi-num" id="col-study-total-time">0h 00m</div>
+                        <div class="kpi-sub" id="col-study-total-sessions">0 sessões registradas</div>
+                    </div>
+                    <div class="kpi-box kpi-mint">
+                        <div class="kpi-title">Dias de Estudo</div>
+                        <div class="kpi-num" id="col-study-days">0 dias</div>
+                        <div class="kpi-sub">Dedicação no semestre</div>
+                    </div>
+                    <div class="kpi-box kpi-lavender">
+                        <div class="kpi-title">Matéria Mais Estudada</div>
+                        <div class="kpi-num" id="col-study-top-sub" style="font-size: 1.15rem; margin-top: 8px;">—</div>
+                        <div class="kpi-sub" id="col-study-top-sub-mins">0 min</div>
+                    </div>
+                </div>
+
+                <div class="card stack" style="gap: 12px;">
+                    <h3 style="font-size: 1rem; font-weight: 800;">Registrar Tempo de Estudo da Faculdade ⏱️</h3>
+                    <form onsubmit="addCollegeStudySession(event)" class="grid-3" style="align-items: end; background: var(--bg-soft); padding: 12px; border-radius: 14px;">
+                        <div>
+                            <label class="field-label">Matéria *</label>
+                            <select id="cstudy-subject" class="select"></select>
+                        </div>
+                        <div>
+                            <label class="field-label">Data *</label>
+                            <input type="date" id="cstudy-date" required class="input">
+                        </div>
+                        <div>
+                            <label class="field-label">Tempo Estudado (minutos) *</label>
+                            <input type="number" min="1" max="720" id="cstudy-mins" required placeholder="Ex: 60" class="input">
+                        </div>
+                        <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
+                            <input type="text" id="cstudy-topic" required placeholder="O que você estudou / revisou?" class="input" style="flex: 1; min-width: 220px;">
+                            <button type="submit" class="btn-pastel-primary btn-mint">+ Registrar Estudo</button>
+                        </div>
+                    </form>
+
+                    <div id="col-study-list" class="stack" style="gap: 8px;"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAIS ==================== -->
+
+    <!-- Modal Comprinha -->
+    <div id="modal-shop" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Planejar / Registrar Comprinha 🛍️</h3>
+                <button type="button" onclick="closeModal('modal-shop')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveShopItem(event)" class="modal-body">
+                <input type="hidden" id="shop-id">
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Mês Planejado *</label>
+                        <select id="shop-month" class="select">
+                            <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+                            <option>Abril</option><option>Maio</option><option>Junho</option>
+                            <option>Julho</option><option>Agosto</option><option>Setembro</option>
+                            <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Canal de Compra</label>
+                        <select id="shop-channel" class="select">
+                            <option value="Online">Online</option>
+                            <option value="Físico">Físico</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">O que comprar *</label>
+                    <input type="text" id="shop-name" required placeholder="Ex: Kindle, Perfume, Livro edição especial..." class="input">
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Valor (R$)</label>
+                        <input type="number" step="0.01" min="0" id="shop-price" placeholder="0.00" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label">Status</label>
+                        <select id="shop-bought" class="select">
+                            <option value="false">Ainda vou comprar</option>
+                            <option value="true">Já comprei!</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-shop')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Salvar Comprinha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Novo Caderno de Leitura -->
+    <div id="modal-notebook" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Novo Caderno de Leitura 📓</h3>
+                <button type="button" onclick="closeModal('modal-notebook')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveNotebook(event)" class="modal-body">
+                <div>
+                    <label class="field-label">Nome do Caderno *</label>
+                    <input type="text" id="nb-name" required placeholder="Ex: Slow Burn Favoritos, Livros 2026..." class="input">
+                </div>
+                <div>
+                    <label class="field-label">Emoji do Caderno</label>
+                    <input type="text" id="nb-emoji" value="🌸" maxlength="4" class="input">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-notebook')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Criar Caderno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Entrada Reading Journal -->
+    <div id="modal-journal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Registrar Leitura no Caderno 📖</h3>
+                <button type="button" onclick="closeModal('modal-journal')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveJournalEntry(event)" class="modal-body">
+                <input type="hidden" id="j-id">
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Caderno *</label>
+                        <select id="j-notebook" class="select"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Onde leu (Formato) *</label>
+                        <select id="j-format" class="select">
+                            <option value="Wattpad (Online)">Wattpad (Online)</option>
+                            <option value="Livro Físico">Livro Físico</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Título da Fanfic / Livro *</label>
+                        <input type="text" id="j-title" required placeholder="Ex: Entre Livros e Tempestades" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label">Autor(a) *</label>
+                        <input type="text" id="j-author" required placeholder="Ex: @autora_fic" class="input">
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Nota (0.5 a 5.0 estrelas)</label>
+                    <select id="j-rating" class="select">
+                        <option value="5">★★★★★ (5.0 — Perfeita!)</option>
+                        <option value="4.5">★★★★½ (4.5 — Incrível)</option>
+                        <option value="4">★★★★☆ (4.0 — Muito boa)</option>
+                        <option value="3.5">★★★½☆ (3.5 — Boa)</option>
+                        <option value="3">★★★☆☆ (3.0 — Legal)</option>
+                        <option value="2.5">★★½☆☆ (2.5 — Mediana)</option>
+                        <option value="2">★★☆☆☆ (2.0 — Fraca)</option>
+                        <option value="1">★☆☆☆☆ (1.0 — Não funcionou)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Suas impressões / Resenha</label>
+                    <textarea id="j-review" rows="3" placeholder="O que você sentiu lendo essa história?..." class="textarea"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-journal')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Salvar no Caderno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Minha Fanfic (Escrita) -->
+    <div id="modal-myfic" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Minha Fanfic no Wattpad ✍️</h3>
+                <button type="button" onclick="closeModal('modal-myfic')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveMyFic(event)" class="modal-body">
+                <input type="hidden" id="mf-id">
+                <div>
+                    <label class="field-label">Título da Fanfic *</label>
+                    <input type="text" id="mf-title" required placeholder="Ex: Cartas Sob a Chuva de Outono" class="input">
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Fandom / Ship / Gênero</label>
+                        <input type="text" id="mf-fandom" placeholder="Ex: Romance • Slow Burn" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label">Status</label>
+                        <select id="mf-status" class="select">
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Planejando">Planejando</option>
+                            <option value="Pausada">Pausada</option>
+                            <option value="Concluída">Concluída</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Atualizada até qual capítulo? *</label>
+                        <input type="number" min="0" id="mf-current" required value="1" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label">Quantos capítulos vai ter? *</label>
+                        <input type="number" min="1" id="mf-total" required value="25" class="input">
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Sinopse / Lembrete da trama</label>
+                    <textarea id="mf-notes" rows="3" placeholder="Resumo do arco atual ou o que acontece no próximo capítulo..." class="textarea"></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-myfic')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Salvar Fanfic</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Novo Idioma -->
+    <div id="modal-new-lang" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Adicionar Novo Idioma 🌍</h3>
+                <button type="button" onclick="closeModal('modal-new-lang')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="addNewLanguage(event)" class="modal-body">
+                <div>
+                    <label class="field-label">Nome do Idioma *</label>
+                    <input type="text" id="new-lang-name" required placeholder="Ex: Francês, Japonês, Italiano..." class="input">
+                </div>
+                <div>
+                    <label class="field-label">Emoji / Bandeira</label>
+                    <input type="text" id="new-lang-flag" value="🇫🇷" maxlength="4" class="input">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-new-lang')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Criar Idioma</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Financeiro -->
+    <div id="modal-finance" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Registrar Gasto Pessoal 💳</h3>
+                <button type="button" onclick="closeModal('modal-finance')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveFinanceItem(event)" class="modal-body">
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Banco / Cartão *</label>
+                        <select id="fin-bank" class="select">
+                            <option value="Nubank">Nubank</option>
+                            <option value="Itaú">Itaú</option>
+                            <option value="Inter">Inter</option>
+                            <option value="Bradesco">Bradesco</option>
+                            <option value="Santander">Santander</option>
+                            <option value="Dinheiro / Pix">Dinheiro / Pix</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Mês *</label>
+                        <select id="fin-month" class="select">
+                            <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+                            <option>Abril</option><option>Maio</option><option>Junho</option>
+                            <option>Julho</option><option>Agosto</option><option>Setembro</option>
+                            <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Categoria</label>
+                        <select id="fin-cat" class="select">
+                            <option value="Alimentação">Alimentação</option>
+                            <option value="Transporte">Transporte</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Contas & Assinaturas">Contas & Assinaturas</option>
+                            <option value="Saúde & Beleza">Saúde & Beleza</option>
+                            <option value="Faculdade">Faculdade</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Valor (R$) *</label>
+                        <input type="number" step="0.01" min="0.01" id="fin-amount" required placeholder="0.00" class="input">
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Descrição do Gasto *</label>
+                    <input type="text" id="fin-desc" required placeholder="Ex: Almoço com amigas, Uber, Spotify..." class="input">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-finance')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary btn-mint">Salvar Gasto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nova Matéria (Faculdade) -->
+    <div id="modal-subject" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Adicionar Matéria 📘</h3>
+                <button type="button" onclick="closeModal('modal-subject')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveSubject(event)" class="modal-body">
+                <div>
+                    <label class="field-label">Nome da Matéria *</label>
+                    <input type="text" id="sub-name" required placeholder="Ex: Teorias da Comunicação" class="input">
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Dia / Horário</label>
+                        <input type="text" id="sub-schedule" placeholder="Ex: Seg & Qua • 19h" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label">Limite de Faltas</label>
+                        <input type="number" min="1" id="sub-max-abs" value="10" class="input">
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-subject')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Adicionar Matéria</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Nova Prova / Trabalho -->
+    <div id="modal-exam" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 460px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Agendar Prova ou Trabalho 📅</h3>
+                <button type="button" onclick="closeModal('modal-exam')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <form onsubmit="saveExam(event)" class="modal-body">
+                <div>
+                    <label class="field-label">Matéria *</label>
+                    <select id="ex-subject" class="select"></select>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label">Tipo</label>
+                        <select id="ex-type" class="select">
+                            <option value="Prova">Prova</option>
+                            <option value="Trabalho">Trabalho</option>
+                            <option value="Seminário">Seminário</option>
+                            <option value="Atividade">Atividade</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Data *</label>
+                        <input type="date" id="ex-date" required class="input">
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Conteúdo / Assunto</label>
+                    <input type="text" id="ex-topic" placeholder="Ex: Capítulos 1 a 4 + apresentação" class="input">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" onclick="closeModal('modal-exam')" class="btn-soft">Cancelar</button>
+                    <button type="submit" class="btn-pastel-primary">Salvar Avaliação</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Backup JSON -->
+    <div id="modal-backup" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 style="font-weight: 800;">Backup do Cantinho da Gi 💾</h3>
+                <button type="button" onclick="closeModal('modal-backup')" class="btn-soft" style="padding: 5px 10px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 0.84rem; color: var(--text-muted);">
+                    Todas as suas informações são salvas automaticamente neste navegador. Exporte um arquivo de backup para guardar em segurança ou transferir para outro aparelho:
+                </p>
+                <button type="button" onclick="exportBackup()" class="btn-pastel-primary">⬇️ Baixar Backup (.json)</button>
+                <div style="border-top: 1px solid var(--border-soft); padding-top: 12px;">
+                    <label class="field-label">Restaurar de um backup (.json)</label>
+                    <input type="file" accept=".json" onchange="importBackup(event)" class="input">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden">
+        <span>✨</span>
+        <span id="toast-msg">Salvo!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'cantinho_da_gi_v2';
+
+        const DEFAULT_STATE = {
+            shopping: [
+                { id: 'sh-1', month: 'Janeiro', name: 'Organizador de mesa pastel', channel: 'Online', price: 68.90, bought: true },
+                { id: 'sh-2', month: 'Fevereiro', name: 'Livro físico edição especial', channel: 'Físico', price: 59.90, bought: true },
+                { id: 'sh-3', month: 'Março', name: 'Fones bluetooth sem fio', channel: 'Online', price: 149.00, bought: false },
+                { id: 'sh-4', month: 'Abril', name: 'Perfume floral suave', channel: 'Físico', price: 189.00, bought: false }
+            ],
+            notebooks: [
+                { id: 'nb-wattpad', name: 'Wattpad • Favoritas', emoji: '🧡' },
+                { id: 'nb-fisicos', name: 'Livros Físicos', emoji: '📚' },
+                { id: 'nb-reler', name: 'Para Reler', emoji: '🌷' }
+            ],
+            journalEntries: [
+                {
+                    id: 'je-1',
+                    notebookId: 'nb-wattpad',
+                    title: 'Entre Livros e Tempestades',
+                    author: '@luiza_escreve',
+                    format: 'Wattpad (Online)',
+                    rating: 5,
+                    review: 'Slow burn impecável! Cada diálogo parecia poesia e o final aqueceu meu coração inteiro.'
+                },
+                {
+                    id: 'je-2',
+                    notebookId: 'nb-fisicos',
+                    title: 'Os Sete Maridos de Evelyn Hugo',
+                    author: 'Taylor Jenkins Reid',
+                    format: 'Livro Físico',
+                    rating: 4.5,
+                    review: 'Leitura envolvente do começo ao fim, impossível largar.'
+                }
+            ],
+            myFics: [
+                {
+                    id: 'mf-1',
+                    title: 'Cartas Sob a Chuva de Outono',
+                    fandom: 'Romance • Slow Burn',
+                    status: 'Em andamento',
+                    currentChapter: 14,
+                    totalChapters: 28,
+                    notes: 'Próximo capítulo: o reencontro na biblioteca antiga.'
+                },
+                {
+                    id: 'mf-2',
+                    title: 'Meia-Noite em Seul',
+                    fandom: 'AU • Enemies to Lovers',
+                    status: 'Em andamento',
+                    currentChapter: 8,
+                    totalChapters: 20,
+                    notes: 'Desenvolver a cena do festival de música.'
+                },
+                {
+                    id: 'mf-3',
+                    title: 'O Jardim das Estrelas Esquecidas',
+                    fandom: 'Fantasia Suave',
+                    status: 'Em andamento',
+                    currentChapter: 3,
+                    totalChapters: 18,
+                    notes: 'Revisar o mapa do reino e os nomes dos personagens.'
+                }
+            ],
+            ficRichNotes: [
+                {
+                    id: 'frn-1',
+                    ficId: 'mf-1',
+                    title: 'Diálogo da carta na chuva (Cap. 15)',
+                    updatedAt: 'Hoje',
+                    html: '<p><strong>Cena:</strong> Ele abre o envelope ainda molhado no corredor da faculdade.</p><p><em>— Você achou mesmo que eu não reconheceria a sua letra depois de tantos meses?</em> — ele sussurrou, segurando a folha com cuidado.</p><ul><li>Mostrar o contraste entre a chuva lá fora e o silêncio entre os dois</li><li>Terminar o capítulo nesse gancho!</li></ul>'
+                },
+                {
+                    id: 'frn-2',
+                    ficId: 'general',
+                    title: 'Ideias de frases & metáforas suaves ✨',
+                    updatedAt: 'Ontem',
+                    html: '<p><strong>Para momentos de conforto:</strong> <em>"Era como chegar em casa depois de um dia frio e encontrar a luz acesa."</em></p><p><mark>Lembrete:</mark> explorar mais linguagem sensorial (cheiro de café, som de páginas virando).</p>'
+                }
+            ],
+            mindNodes: [
+                { id: 'mn-1', ficId: 'mf-1', text: 'Protagonistas se conhecem por cartas anônimas', color: 'node-blush', x: 40, y: 45 },
+                { id: 'mn-2', ficId: 'mf-1', text: 'Descobrem que estudam na mesma turma', color: 'node-lavender', x: 310, y: 65 },
+                { id: 'mn-3', ficId: 'mf-1', text: 'Plot Twist: a carta perdida do inverno', color: 'node-mint', x: 180, y: 225 }
+            ],
+            mindEdges: [
+                { from: 'mn-1', to: 'mn-2' },
+                { from: 'mn-2', to: 'mn-3' }
+            ],
+            vocab: [
+                { id: 'vc-1', word: 'Efêmero', tone: 'Poético', meaning: 'Que dura pouco tempo; passageiro.', example: 'Aquele sorriso efêmero iluminou toda a sala.' },
+                { id: 'vc-2', word: 'Inefável', tone: 'Romance', meaning: 'Algo tão intenso ou belo que não pode ser descrito em palavras.', example: 'Sentiu uma ternura inefável ao vê-lo sorrir.' },
+                { id: 'vc-3', word: 'Melancolia', tone: 'Angst', meaning: 'Tristeza profunda, doce e contemplativa.', example: 'A chuva trazia uma melancolia silenciosa para o quarto.' }
+            ],
+            languages: [
+                { id: 'lang-en', name: 'Inglês', flag: '🇺🇸' },
+                { id: 'lang-es', name: 'Espanhol', flag: '🇪🇸' },
+                { id: 'lang-kr', name: 'Coreano', flag: '🇰🇷' }
+            ],
+            langNotes: [
+                {
+                    id: 'ln-1',
+                    langId: 'lang-en',
+                    topic: 'Diferença entre Present Perfect e Simple Past',
+                    cat: 'Gramática',
+                    updatedAt: 'Hoje',
+                    html: '<p><strong>Simple Past:</strong> usamos quando o tempo já acabou e está definido (<em>yesterday, last year</em>).</p><p><strong>Present Perfect (have/has + particípio):</strong> experiências de vida ou ações que refletem no agora. Ex: <em>I have read this fanfic three times!</em></p>'
+                },
+                {
+                    id: 'ln-2',
+                    langId: 'lang-kr',
+                    topic: 'Estrutura básica de frase (SOV) & Partículas',
+                    cat: 'Gramática',
+                    updatedAt: 'Ontem',
+                    html: '<p>No coreano, o <strong>verbo sempre vai no final</strong> da frase!</p><ul><li><strong>은/는:</strong> marcador de tópico</li><li><strong>을/를:</strong> marcador de objeto</li><li>Ex: <em>저는 책을 읽어요</em> (Eu leio um livro)</li></ul>'
+                }
+            ],
+            langWords: [
+                { id: 'lw-1', langId: 'lang-en', theme: 'Cotidiano', word: 'Cozy', meaning: 'Aconchegante, quentinho e confortável', example: 'My room feels so cozy when it rains.' },
+                { id: 'lw-2', langId: 'lang-en', theme: 'Viagens', word: 'Boarding pass', meaning: 'Cartão de embarque', example: 'Keep your passport and boarding pass ready.' },
+                { id: 'lw-3', langId: 'lang-en', theme: 'Trabalho', word: 'Deadline', meaning: 'Prazo final de entrega', example: 'The project deadline is next Friday.' },
+                { id: 'lw-4', langId: 'lang-en', theme: 'Escola', word: 'Assignment', meaning: 'Trabalho / tarefa acadêmica', example: 'I finished my literature assignment.' },
+                { id: 'lw-5', langId: 'lang-es', theme: 'Cotidiano', word: 'Sobremesa', meaning: 'Conversa agradável à mesa depois de comer', example: 'Nos quedamos de sobremesa hablando por horas.' },
+                { id: 'lw-6', langId: 'lang-kr', theme: 'Viagens', word: '지하철 (Jihacheol)', meaning: 'Metrô', example: '지하철역이 어디예요? (Onde fica a estação de metrô?)' }
+            ],
+            langSymbols: [
+                { id: 'ls-1', langId: 'lang-kr', kind: 'alphabet', char: 'ㅏ', sound: 'a', example: 'Som aberto de "a" (ex: 아 = a)' },
+                { id: 'ls-2', langId: 'lang-kr', kind: 'alphabet', char: 'ㅓ', sound: 'eo (ó)', example: 'Som entre "ó" e "ã"' },
+                { id: 'ls-3', langId: 'lang-kr', kind: 'alphabet', char: 'ㄱ', sound: 'g / k', example: 'Consoante inicial suave' },
+                { id: 'ls-4', langId: 'lang-kr', kind: 'number', char: '하나 (1)', sound: 'Hana', example: 'Sistema nativo coreano' },
+                { id: 'ls-5', langId: 'lang-kr', kind: 'number', char: '둘 (2)', sound: 'Dul', example: 'Usado para contar objetos e horas' },
+                { id: 'ls-6', langId: 'lang-en', kind: 'alphabet', char: 'TH', sound: '/θ/ ou /ð/', example: 'Think (suave) vs This (vibrado)' },
+                { id: 'ls-7', langId: 'lang-en', kind: 'number', char: '1st / 2nd / 3rd', sound: 'First, Second, Third', example: 'Números ordinais para datas' },
+                { id: 'ls-8', langId: 'lang-es', kind: 'alphabet', char: 'Ñ', sound: 'enhe (nh)', example: 'Mañana, sueño, español' },
+                { id: 'ls-9', langId: 'lang-es', kind: 'number', char: '15 — Quince', sound: 'Quince', example: 'Números de 11 a 15 têm escrita própria' }
+            ],
+            langStudyLogs: [
+                { id: 'lsl-1', langId: 'lang-en', date: '2026-12-20', minutes: 45, topic: 'Leitura de capítulo em inglês + vocabulário cotidiano' },
+                { id: 'lsl-2', langId: 'lang-kr', date: '2026-12-21', minutes: 35, topic: 'Prática de Hangul (vogais) e números de 1 a 10' }
+            ],
+            finance: [
+                { id: 'fn-1', bank: 'Nubank', month: 'Janeiro', cat: 'Alimentação', desc: 'Cafeteria & Lanches', amount: 124.50 },
+                { id: 'fn-2', bank: 'Itaú', month: 'Janeiro', cat: 'Transporte', desc: 'Uber & Metrô', amount: 96.00 },
+                { id: 'fn-3', bank: 'Nubank', month: 'Fevereiro', cat: 'Lazer', desc: 'Cinema e pipoca', amount: 78.00 },
+                { id: 'fn-4', bank: 'Inter', month: 'Fevereiro', cat: 'Contas & Assinaturas', desc: 'Assinatura de música', amount: 21.90 }
+            ],
+            notes: [
+                {
+                    id: 'nt-1',
+                    type: 'checklist',
+                    title: 'Coisinhas para resolver essa semana ✨',
+                    updatedAt: 'Hoje',
+                    items: [
+                        { text: 'Atualizar capítulo novo da fanfic no Wattpad', done: true },
+                        { text: 'Organizar arquivos da faculdade no drive', done: false },
+                        { text: 'Separar receitas fáceis para testar no fim de semana', done: false }
+                    ]
+                },
+                {
+                    id: 'nt-2',
+                    type: 'text',
+                    title: 'Ideias soltas & inspirações 🌸',
+                    updatedAt: 'Ontem',
+                    content: '• Playlist calm vibes para escrever à noite\n• Comprar adesivos fofos para decorar o caderno de leitura\n• Lembrar de beber mais água durante o dia!'
+                },
+                {
+                    id: 'nt-3',
+                    type: 'table',
+                    title: 'Rotina da Semana (Tabela Rápida) 📅',
+                    updatedAt: 'Esta semana',
+                    headers: ['Dia', 'Foco Principal', 'Temp livre'],
+                    rows: [
+                        ['Segunda', 'Aula + Revisão', 'Ler 2 capítulos'],
+                        ['Quarta', 'Escrever Fanfic', 'Organizar finanças'],
+                        ['Sexta', 'Descanso & Autocuidado', 'Assistir filme']
+                    ]
+                }
+            ],
+            college: {
+                semester: '2026.2',
+                subjects: [
+                    { id: 'sub-1', name: 'Teorias da Comunicação', schedule: 'Segunda • 19h', absences: 1, maxAbsences: 10 },
+                    { id: 'sub-2', name: 'Produção Textual e Narrativa', schedule: 'Quarta • 19h', absences: 0, maxAbsences: 10 },
+                    { id: 'sub-3', name: 'Metodologia de Pesquisa', schedule: 'Quinta • 20h45', absences: 2, maxAbsences: 8 }
+                ],
+                exams: [
+                    { id: 'ex-1', subject: 'Teorias da Comunicação', type: 'Prova', date: '2026-10-15', topic: 'Unidades 1 e 2 • Escola de Frankfurt', done: false },
+                    { id: 'ex-2', subject: 'Produção Textual e Narrativa', type: 'Trabalho', date: '2026-10-22', topic: 'Entrega de conto autoral', done: false }
+                ],
+                notes: [
+                    {
+                        id: 'cn-1',
+                        subject: 'Teorias da Comunicação',
+                        title: 'Resumo Aula 03 — Indústria Cultural',
+                        updatedAt: 'Hoje',
+                        html: '<p><strong>Conceito central:</strong> padronização dos bens culturais para consumo em massa (<em>Adorno & Horkheimer</em>).</p><ul><li>Diferença entre cultura popular espontânea e cultura de massa</li><li><mark>Cai na P1:</mark> relação entre mídia, repetição e entretenimento</li></ul>'
+                    }
+                ],
+                studyLogs: [
+                    { id: 'csl-1', subject: 'Teorias da Comunicação', date: '2026-12-20', minutes: 75, topic: 'Fichamento do texto base + revisão para P1' },
+                    { id: 'csl-2', subject: 'Produção Textual e Narrativa', date: '2026-12-21', minutes: 50, topic: 'Estrutura narrativa e revisão de conto' }
+                ]
+            }
+        };
+
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        let activeNotebookId = 'ALL';
+        let activeNoteId = 'nt-1';
+        let activeLangId = 'lang-en';
+        let activeLangWordTheme = 'ALL';
+        let connectMode = false;
+        let pendingConnectNodeId = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const def = JSON.parse(JSON.stringify(DEFAULT_STATE));
+                    state = {
+                        ...def,
+                        ...parsed,
+                        college: {
+                            ...def.college,
+                            ...(parsed.college || {}),
+                            notes: Array.isArray(parsed?.college?.notes) ? parsed.college.notes : def.college.notes,
+                            studyLogs: Array.isArray(parsed?.college?.studyLogs) ? parsed.college.studyLogs : def.college.studyLogs
+                        }
+                    };
+                } else {
+                    saveState(false);
+                }
+            } catch (e) {
+                console.warn('Erro ao carregar dados:', e);
+            }
+        }
+
+        function saveState(notify = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Erro ao salvar dados:', e);
+            }
+            if (notify) showToast('Salvo no seu cantinho! ✨');
+        }
+
+        function esc(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatBRL(val) {
+            return (parseFloat(val) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function formatDateSimple(iso) {
+            if (!iso) return 'Sem data';
+            const p = iso.split('-');
+            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+        }
+
+        function formatMinutesToHours(totalMins) {
+            const m = Math.max(0, parseInt(totalMins, 10) || 0);
+            const hrs = Math.floor(m / 60);
+            const rem = m % 60;
+            return `${hrs}h ${String(rem).padStart(2, '0')}m`;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._tTimer);
+            window._tTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`sec-${tab}`)?.classList.remove('hidden');
+            document.querySelectorAll('.tabs-bar .tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-btn-${tab}`)?.classList.add('active');
+            renderAll();
+        }
+
+        function renderAll() {
+            renderShopping();
+            renderJournal();
+            renderMyFics();
+            renderFicRichNotes();
+            renderMindmap();
+            renderVocab();
+            renderLanguages();
+            renderFinance();
+            renderNotes();
+            renderCollege();
+        }
+
+        // ==================== EDITOR RICO (NEGRITO / ITÁLICO / DESTAQUE) ====================
+        function sanitizeRichHTML(dirtyHtml) {
+            const tpl = document.createElement('template');
+            tpl.innerHTML = dirtyHtml || '';
+            const allowedTags = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'UL', 'OL', 'LI', 'P', 'BR', 'DIV', 'SPAN', 'MARK']);
+
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) return;
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    node.remove();
+                    return;
+                }
+                const tag = node.tagName.toUpperCase();
+                if (!allowedTags.has(tag)) {
+                    const parent = node.parentNode;
+                    while (node.firstChild) parent.insertBefore(node.firstChild, node);
+                    parent.removeChild(node);
+                    return;
+                }
+                Array.from(node.attributes).forEach(attr => node.removeAttribute(attr.name));
+                Array.from(node.childNodes).forEach(cleanNode);
+            }
+
+            Array.from(tpl.content.childNodes).forEach(cleanNode);
+            return tpl.innerHTML.trim();
+        }
+
+        function execRichCmd(editorId, command) {
+            const ed = document.getElementById(editorId);
+            if (!ed) return;
+            ed.focus();
+            document.execCommand(command, false, null);
+        }
+
+        function execRichHighlight(editorId) {
+            const ed = document.getElementById(editorId);
+            if (!ed) return;
+            ed.focus();
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+            const range = sel.getRangeAt(0);
+            const mark = document.createElement('mark');
+            try {
+                range.surroundContents(mark);
+            } catch (e) {
+                document.execCommand('hiliteColor', false, '#FDF0C4');
+            }
+        }
+
+        // ==================== 1. COMPRINHAS DO ANO ====================
+        function openShopModal(id = null) {
+            document.getElementById('shop-id').value = '';
+            document.getElementById('shop-name').value = '';
+            document.getElementById('shop-price').value = '';
+            document.getElementById('shop-bought').value = 'false';
+            if (id) {
+                const item = state.shopping.find(s => s.id === id);
+                if (item) {
+                    document.getElementById('shop-id').value = item.id;
+                    document.getElementById('shop-month').value = item.month;
+                    document.getElementById('shop-channel').value = item.channel;
+                    document.getElementById('shop-name').value = item.name;
+                    document.getElementById('shop-price').value = item.price || '';
+                    document.getElementById('shop-bought').value = item.bought ? 'true' : 'false';
+                }
+            }
+            openModal('modal-shop');
+        }
+
+        function saveShopItem(e) {
+            e.preventDefault();
+            const id = document.getElementById('shop-id').value;
+            const obj = {
+                id: id || 'sh-' + Date.now(),
+                month: document.getElementById('shop-month').value,
+                channel: document.getElementById('shop-channel').value,
+                name: document.getElementById('shop-name').value.trim(),
+                price: parseFloat(document.getElementById('shop-price').value) || 0,
+                bought: document.getElementById('shop-bought').value === 'true'
+            };
+            if (id) {
+                const idx = state.shopping.findIndex(s => s.id === id);
+                if (idx !== -1) state.shopping[idx] = obj;
+            } else {
+                state.shopping.push(obj);
+            }
+            closeModal('modal-shop');
+            renderShopping();
+            saveState(true);
+        }
+
+        function toggleShopBought(id) {
+            const item = state.shopping.find(s => s.id === id);
+            if (!item) return;
+            item.bought = !item.bought;
+            renderShopping();
+            saveState(true);
+        }
+
+        function deleteShopItem(id) {
+            state.shopping = state.shopping.filter(s => s.id !== id);
+            renderShopping();
+            saveState(true);
+        }
+
+        function renderShopping() {
+            const items = state.shopping || [];
+            const boughtItems = items.filter(i => i.bought);
+            const pendingItems = items.filter(i => !i.bought);
+
+            document.getElementById('shop-kpi-bought').textContent = formatBRL(boughtItems.reduce((a, b) => a + (b.price || 0), 0));
+            document.getElementById('shop-kpi-bought-count').textContent = `${boughtItems.length} ${boughtItems.length === 1 ? 'item concluído' : 'itens concluídos'}`;
+            document.getElementById('shop-kpi-pending').textContent = formatBRL(pendingItems.reduce((a, b) => a + (b.price || 0), 0));
+            document.getElementById('shop-kpi-pending-count').textContent = `${pendingItems.length} ${pendingItems.length === 1 ? 'desejo na fila' : 'desejos na fila'}`;
+
+            const physCount = boughtItems.filter(i => i.channel === 'Físico').length;
+            const onlCount = boughtItems.filter(i => i.channel === 'Online').length;
+            document.getElementById('shop-kpi-channel').textContent = `${physCount} Físicas • ${onlCount} Online`;
+
+            const mFilter = document.getElementById('shop-filter-month')?.value || 'ALL';
+            const sFilter = document.getElementById('shop-filter-status')?.value || 'ALL';
+
+            const filtered = items.filter(i => {
+                if (mFilter !== 'ALL' && i.month !== mFilter) return false;
+                if (sFilter === 'bought' && !i.bought) return false;
+                if (sFilter === 'pending' && i.bought) return false;
+                return true;
+            });
+
+            const listEl = document.getElementById('shopping-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhuma comprinha encontrada para esse filtro ✨</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => `
+                <div class="shop-item ${item.bought ? 'bought' : ''}">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                        <span class="badge badge-lavender">📅 ${esc(item.month)}</span>
+                        <span class="badge ${item.channel === 'Online' ? 'badge-sky' : 'badge-peach'}">${item.channel === 'Online' ? '🛒 Online' : '🏪 Físico'}</span>
+                        <strong class="shop-name" style="font-size: 0.95rem;">${esc(item.name)}</strong>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <strong style="font-size: 0.95rem; color: ${item.bought ? 'var(--mint-deep)' : 'var(--text-main)'};">${formatBRL(item.price)}</strong>
+                        <button type="button" onclick="toggleShopBought('${item.id}')" class="btn-soft" style="background: ${item.bought ? 'var(--mint)' : 'var(--blush)'};">
+                            ${item.bought ? '✓ Comprado' : 'Marcar Comprado'}
+                        </button>
+                        <button type="button" onclick="openShopModal('${item.id}')" class="btn-soft">Editar</button>
+                        <button type="button" onclick="deleteShopItem('${item.id}')" class="btn-soft" style="color: var(--danger);">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 2. READING JOURNAL ====================
+        function saveNotebook(e) {
+            e.preventDefault();
+            const name = document.getElementById('nb-name').value.trim();
+            const emoji = document.getElementById('nb-emoji').value.trim() || '📖';
+            const id = 'nb-' + Date.now();
+            state.notebooks.push({ id, name, emoji });
+            activeNotebookId = id;
+            document.getElementById('nb-name').value = '';
+            closeModal('modal-notebook');
+            renderJournal();
+            saveState(true);
+        }
+
+        function openJournalModal(id = null) {
+            const sel = document.getElementById('j-notebook');
+            sel.innerHTML = state.notebooks.map(n => `<option value="${n.id}">${esc(n.emoji)} ${esc(n.name)}</option>`).join('');
+            if (activeNotebookId !== 'ALL') sel.value = activeNotebookId;
+
+            document.getElementById('j-id').value = '';
+            document.getElementById('j-title').value = '';
+            document.getElementById('j-author').value = '';
+            document.getElementById('j-rating').value = '5';
+            document.getElementById('j-review').value = '';
+
+            if (id) {
+                const entry = state.journalEntries.find(e => e.id === id);
+                if (entry) {
+                    document.getElementById('j-id').value = entry.id;
+                    sel.value = entry.notebookId;
+                    document.getElementById('j-format').value = entry.format;
+                    document.getElementById('j-title').value = entry.title;
+                    document.getElementById('j-author').value = entry.author;
+                    document.getElementById('j-rating').value = String(entry.rating);
+                    document.getElementById('j-review').value = entry.review || '';
+                }
+            }
+            openModal('modal-journal');
+        }
+
+        function saveJournalEntry(e) {
+            e.preventDefault();
+            const id = document.getElementById('j-id').value;
+            const obj = {
+                id: id || 'je-' + Date.now(),
+                notebookId: document.getElementById('j-notebook').value,
+                format: document.getElementById('j-format').value,
+                title: document.getElementById('j-title').value.trim(),
+                author: document.getElementById('j-author').value.trim(),
+                rating: parseFloat(document.getElementById('j-rating').value) || 5,
+                review: document.getElementById('j-review').value.trim()
+            };
+            if (id) {
+                const idx = state.journalEntries.findIndex(x => x.id === id);
+                if (idx !== -1) state.journalEntries[idx] = obj;
+            } else {
+                state.journalEntries.unshift(obj);
+            }
+            closeModal('modal-journal');
+            renderJournal();
+            saveState(true);
+        }
+
+        function deleteJournalEntry(id) {
+            state.journalEntries = state.journalEntries.filter(e => e.id !== id);
+            renderJournal();
+            saveState(true);
+        }
+
+        function renderStarsText(r) {
+            const full = Math.floor(r);
+            const half = r - full >= 0.5;
+            return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(Math.max(0, 5 - full - (half ? 1 : 0)));
+        }
+
+        function renderJournal() {
+            const strip = document.getElementById('notebooks-strip');
+            strip.innerHTML = `
+                <button type="button" onclick="activeNotebookId='ALL'; renderJournal();" class="notebook-tab ${activeNotebookId === 'ALL' ? 'active' : ''}">✨ Todos os Cadernos (${state.journalEntries.length})</button>
+                ${state.notebooks.map(nb => {
+                    const count = state.journalEntries.filter(e => e.notebookId === nb.id).length;
+                    return `<button type="button" onclick="activeNotebookId='${nb.id}'; renderJournal();" class="notebook-tab ${activeNotebookId === nb.id ? 'active' : ''}">${esc(nb.emoji)} ${esc(nb.name)} (${count})</button>`;
+                }).join('')}
+            `;
+
+            const q = (document.getElementById('journal-search')?.value || '').toLowerCase().trim();
+            const fmt = document.getElementById('journal-format-filter')?.value || 'ALL';
+
+            const entries = state.journalEntries.filter(e => {
+                if (activeNotebookId !== 'ALL' && e.notebookId !== activeNotebookId) return false;
+                if (fmt !== 'ALL' && e.format !== fmt) return false;
+                if (q && !`${e.title} ${e.author} ${e.review || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const grid = document.getElementById('journal-grid');
+            if (entries.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma leitura registrada neste caderno ainda 📖</div>`;
+                return;
+            }
+
+            grid.innerHTML = entries.map(e => {
+                const nb = state.notebooks.find(n => n.id === e.notebookId);
+                return `
+                    <article class="journal-card">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center;">
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                                <span class="badge ${e.format.includes('Wattpad') ? 'badge-peach' : 'badge-mint'}">${esc(e.format)}</span>
+                                ${nb ? `<span class="badge badge-lavender">${esc(nb.emoji)} ${esc(nb.name)}</span>` : ''}
+                            </div>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" onclick="openJournalModal('${e.id}')" class="btn-soft" style="padding: 4px 9px; font-size: 0.74rem;">Editar</button>
+                                <button type="button" onclick="deleteJournalEntry('${e.id}')" class="btn-soft" style="padding: 4px 9px; font-size: 0.74rem; color: var(--danger);">✕</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.05rem; font-weight: 800;">${esc(e.title)}</h3>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">por <strong>${esc(e.author)}</strong></div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="stars-display" style="font-size: 1rem;">${renderStarsText(e.rating)}</span>
+                            <strong style="font-size: 0.85rem;">${e.rating.toFixed(1)} / 5.0</strong>
+                        </div>
+                        ${e.review ? `<p style="font-size: 0.86rem; background: var(--bg-soft); padding: 10px 12px; border-radius: 12px; white-space: pre-line;">${esc(e.review)}</p>` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==================== 3. MINHAS FICS, ANOTAÇÕES, MAPA MENTAL & VOCABULÁRIO ====================
+        function switchFicSubtab(sub) {
+            ['list', 'notes', 'mindmap', 'vocab'].forEach(s => {
+                document.getElementById(`fic-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`ficsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            if (sub === 'notes') renderFicRichNotes();
+            if (sub === 'mindmap') renderMindmap();
+        }
+
+        function openMyFicModal(id = null) {
+            document.getElementById('mf-id').value = '';
+            document.getElementById('mf-title').value = '';
+            document.getElementById('mf-fandom').value = '';
+            document.getElementById('mf-status').value = 'Em andamento';
+            document.getElementById('mf-current').value = '1';
+            document.getElementById('mf-total').value = '25';
+            document.getElementById('mf-notes').value = '';
+
+            if (id) {
+                const f = state.myFics.find(x => x.id === id);
+                if (f) {
+                    document.getElementById('mf-id').value = f.id;
+                    document.getElementById('mf-title').value = f.title;
+                    document.getElementById('mf-fandom').value = f.fandom || '';
+                    document.getElementById('mf-status').value = f.status || 'Em andamento';
+                    document.getElementById('mf-current').value = f.currentChapter;
+                    document.getElementById('mf-total').value = f.totalChapters;
+                    document.getElementById('mf-notes').value = f.notes || '';
+                }
+            }
+            openModal('modal-myfic');
+        }
+
+        function saveMyFic(e) {
+            e.preventDefault();
+            const id = document.getElementById('mf-id').value;
+            const obj = {
+                id: id || 'mf-' + Date.now(),
+                title: document.getElementById('mf-title').value.trim(),
+                fandom: document.getElementById('mf-fandom').value.trim(),
+                status: document.getElementById('mf-status').value,
+                currentChapter: Math.max(0, parseInt(document.getElementById('mf-current').value, 10) || 0),
+                totalChapters: Math.max(1, parseInt(document.getElementById('mf-total').value, 10) || 1),
+                notes: document.getElementById('mf-notes').value.trim()
+            };
+            if (id) {
+                const idx = state.myFics.findIndex(f => f.id === id);
+                if (idx !== -1) state.myFics[idx] = obj;
+            } else {
+                state.myFics.push(obj);
+            }
+            closeModal('modal-myfic');
+            renderMyFics();
+            renderFicRichNotes();
+            renderMindmap();
+            saveState(true);
+        }
+
+        function incrementChapter(id) {
+            const f = state.myFics.find(x => x.id === id);
+            if (!f) return;
+            f.currentChapter = Math.min(f.totalChapters, (f.currentChapter || 0) + 1);
+            if (f.currentChapter >= f.totalChapters) f.status = 'Concluída';
+            renderMyFics();
+            saveState(true);
+        }
+
+        function deleteMyFic(id) {
+            state.myFics = state.myFics.filter(f => f.id !== id);
+            renderMyFics();
+            renderFicRichNotes();
+            renderMindmap();
+            saveState(true);
+        }
+
+        function renderMyFics() {
+            const grid = document.getElementById('my-fics-grid');
+            if (state.myFics.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Adicione sua primeira fanfic clicando em "+ Nova Fanfic" ✍️</div>`;
+                return;
+            }
+
+            grid.innerHTML = state.myFics.map(f => {
+                const pct = Math.min(100, Math.round(((f.currentChapter || 0) / Math.max(1, f.totalChapters)) * 100));
+                return `
+                    <div class="card stack" style="gap: 12px; justify-content: space-between;">
+                        <div class="stack" style="gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px;">
+                                <span class="badge ${f.status === 'Concluída' ? 'badge-mint' : 'badge-blush'}">${esc(f.status)}</span>
+                                <div style="display: flex; gap: 6px;">
+                                    <button type="button" onclick="openMyFicModal('${f.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                                    <button type="button" onclick="deleteMyFic('${f.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                                </div>
+                            </div>
+                            <h3 style="font-size: 1.05rem; font-weight: 800;">${esc(f.title)}</h3>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">${esc(f.fandom || 'Wattpad Original')}</div>
+                        </div>
+
+                        <div class="stack" style="gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 800;">
+                                <span>Atualizada até: Cap. ${f.currentChapter} / ${f.totalChapters}</span>
+                                <span style="color: var(--lavender-deep);">${pct}%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: ${pct}%;"></div></div>
+                            ${f.notes ? `<p style="font-size: 0.8rem; color: var(--text-muted); background: var(--bg-soft); padding: 8px 10px; border-radius: 10px;">${esc(f.notes)}</p>` : ''}
+                            <button type="button" onclick="incrementChapter('${f.id}')" class="btn-pastel-primary" style="width: 100%;">
+                                +1 Capítulo Atualizado
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Anotações Rápidas & Ideias Formatadas (Minhas Fics)
+        function saveFicRichNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('fic-rnote-id').value;
+            const title = document.getElementById('fic-rnote-title').value.trim();
+            const ficId = document.getElementById('fic-rnote-fic').value || 'general';
+            const html = sanitizeRichHTML(document.getElementById('fic-rnote-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva algo na anotação antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (id) {
+                const idx = state.ficRichNotes.findIndex(n => n.id === id);
+                if (idx !== -1) state.ficRichNotes[idx] = { ...state.ficRichNotes[idx], title, ficId, html, updatedAt: today };
+            } else {
+                state.ficRichNotes.unshift({ id: 'frn-' + Date.now(), ficId, title, html, updatedAt: today });
+            }
+            resetFicRichNoteForm();
+            renderFicRichNotes();
+            saveState(true);
+        }
+
+        function editFicRichNote(id) {
+            const n = state.ficRichNotes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('fic-rnote-id').value = n.id;
+            document.getElementById('fic-rnote-title').value = n.title;
+            document.getElementById('fic-rnote-fic').value = n.ficId || 'general';
+            document.getElementById('fic-rnote-editor').innerHTML = n.html || '';
+            document.getElementById('fic-rnote-cancel-btn').classList.remove('hidden');
+            document.getElementById('fic-rnote-title').focus();
+        }
+
+        function resetFicRichNoteForm() {
+            document.getElementById('fic-rnote-id').value = '';
+            document.getElementById('fic-rnote-title').value = '';
+            document.getElementById('fic-rnote-editor').innerHTML = '';
+            document.getElementById('fic-rnote-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteFicRichNote(id) {
+            state.ficRichNotes = state.ficRichNotes.filter(n => n.id !== id);
+            renderFicRichNotes();
+            saveState(true);
+        }
+
+        function renderFicRichNotes() {
+            const selForm = document.getElementById('fic-rnote-fic');
+            const selFilter = document.getElementById('fic-rnote-filter');
+            if (!selForm || !selFilter) return;
+
+            const prevFormVal = selForm.value;
+            const prevFilterVal = selFilter.value || 'ALL';
+            const ficOpts = state.myFics.map(f => `<option value="${f.id}">${esc(f.title)}</option>`).join('');
+
+            selForm.innerHTML = `<option value="general">✨ Ideia Geral (Todas as fics)</option>${ficOpts}`;
+            if (prevFormVal) selForm.value = prevFormVal;
+
+            selFilter.innerHTML = `<option value="ALL">Todas as Anotações</option><option value="general">✨ Ideias Gerais</option>${ficOpts}`;
+            selFilter.value = prevFilterVal;
+
+            const filterVal = selFilter.value;
+            const notes = (state.ficRichNotes || []).filter(n => filterVal === 'ALL' || n.ficId === filterVal);
+            document.getElementById('fic-rnote-count').textContent = `${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`;
+
+            const grid = document.getElementById('fic-rnotes-grid');
+            if (notes.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação rápida encontrada. Use o editor acima para escrever ideias em negrito e itálico!</div>`;
+                return;
+            }
+
+            grid.innerHTML = notes.map(n => {
+                const fic = state.myFics.find(f => f.id === n.ficId);
+                return `
+                    <article class="journal-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge ${fic ? 'badge-blush' : 'badge-lavender'}">✍️ ${esc(fic ? fic.title : 'Ideia Geral')}</span>
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                                <button type="button" onclick="editFicRichNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                                <button type="button" onclick="deleteFicRichNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                            </div>
+                        </div>
+                        <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.title)}</h4>
+                        <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Mapa Mental Interativo
+        function toggleConnectMode() {
+            connectMode = !connectMode;
+            pendingConnectNodeId = null;
+            const btn = document.getElementById('connect-mode-btn');
+            btn.textContent = connectMode ? '🔗 Conectar Ideias: ON (clique em 2)' : '🔗 Conectar Ideias: OFF';
+            btn.style.backgroundColor = connectMode ? 'var(--lavender)' : '';
+            renderMindmap();
+        }
+
+        function addMindNode() {
+            const sel = document.getElementById('mindmap-fic-select');
+            const ficId = sel.value || (state.myFics[0]?.id || 'default');
+            const textInput = document.getElementById('mindmap-new-text');
+            const text = textInput.value.trim();
+            if (!text) return;
+            const color = document.getElementById('mindmap-new-color').value;
+            state.mindNodes.push({
+                id: 'mn-' + Date.now(),
+                ficId,
+                text,
+                color,
+                x: 40 + (state.mindNodes.length * 28) % 340,
+                y: 40 + (state.mindNodes.length * 32) % 240
+            });
+            textInput.value = '';
+            renderMindmap();
+            saveState(true);
+        }
+
+        function deleteMindNode(nodeId) {
+            state.mindNodes = state.mindNodes.filter(n => n.id !== nodeId);
+            state.mindEdges = state.mindEdges.filter(e => e.from !== nodeId && e.to !== nodeId);
+            renderMindmap();
+            saveState(true);
+        }
+
+        function handleNodeClickForConnect(nodeId) {
+            if (!connectMode) return;
+            if (!pendingConnectNodeId) {
+                pendingConnectNodeId = nodeId;
+                renderMindmap();
+            } else if (pendingConnectNodeId === nodeId) {
+                pendingConnectNodeId = null;
+                renderMindmap();
+            } else {
+                const exists = state.mindEdges.some(e =>
+                    (e.from === pendingConnectNodeId && e.to === nodeId) ||
+                    (e.from === nodeId && e.to === pendingConnectNodeId)
+                );
+                if (!exists) {
+                    state.mindEdges.push({ from: pendingConnectNodeId, to: nodeId });
+                }
+                pendingConnectNodeId = null;
+                renderMindmap();
+                saveState(true);
+            }
+        }
+
+        function renderMindmap() {
+            const sel = document.getElementById('mindmap-fic-select');
+            if (!sel) return;
+            const prevVal = sel.value;
+            sel.innerHTML = state.myFics.map(f => `<option value="${f.id}">${esc(f.title)}</option>`).join('') || '<option value="default">Minhas Ideias</option>';
+            if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
+
+            const currentFicId = sel.value;
+            const nodes = state.mindNodes.filter(n => n.ficId === currentFicId);
+            const board = document.getElementById('mindmap-board');
+            const svg = document.getElementById('mindmap-svg');
+
+            board.querySelectorAll('.mind-node').forEach(el => el.remove());
+
+            nodes.forEach(node => {
+                const div = document.createElement('div');
+                div.className = `mind-node ${node.color || 'node-blush'} ${pendingConnectNodeId === node.id ? 'selected-link' : ''}`;
+                div.style.left = node.x + 'px';
+                div.style.top = node.y + 'px';
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+                        <span style="font-size: 0.8rem; font-weight: 700; line-height: 1.3;">${esc(node.text)}</span>
+                        <button type="button" onclick="event.stopPropagation(); deleteMindNode('${node.id}')" style="font-size: 0.72rem; font-weight: 800; color: var(--danger);">✕</button>
+                    </div>
+                `;
+
+                div.addEventListener('click', () => handleNodeClickForConnect(node.id));
+
+                let startX, startY, origX, origY, moved = false;
+                const onPointerDown = (ev) => {
+                    if (ev.target.tagName === 'BUTTON') return;
+                    const pt = ev.touches ? ev.touches[0] : ev;
+                    startX = pt.clientX;
+                    startY = pt.clientY;
+                    origX = node.x;
+                    origY = node.y;
+                    moved = false;
+
+                    const onMove = (mEv) => {
+                        const mPt = mEv.touches ? mEv.touches[0] : mPtClient(mEv);
+                        const dx = mPt.clientX - startX;
+                        const dy = mPt.clientY - startY;
+                        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+                        node.x = Math.max(8, Math.min(board.clientWidth - 165, origX + dx));
+                        node.y = Math.max(8, Math.min(board.clientHeight - 65, origY + dy));
+                        div.style.left = node.x + 'px';
+                        div.style.top = node.y + 'px';
+                        drawMindEdges(nodes, svg);
+                    };
+
+                    const onUp = () => {
+                        window.removeEventListener('mousemove', onMove);
+                        window.removeEventListener('mouseup', onUp);
+                        window.removeEventListener('touchmove', onMove);
+                        window.removeEventListener('touchend', onUp);
+                        if (moved) saveState(false);
+                    };
+
+                    window.addEventListener('mousemove', onMove);
+                    window.addEventListener('mouseup', onUp);
+                    window.addEventListener('touchmove', onMove, { passive: true });
+                    window.addEventListener('touchend', onUp);
+                };
+
+                div.addEventListener('mousedown', onPointerDown);
+                div.addEventListener('touchstart', onPointerDown, { passive: true });
+                board.appendChild(div);
+            });
+
+            drawMindEdges(nodes, svg);
+        }
+
+        function mPtClient(ev) {
+            return { clientX: ev.clientX, clientY: ev.clientY };
+        }
+
+        function drawMindEdges(nodes, svg) {
+            const nodeMap = {};
+            nodes.forEach(n => { nodeMap[n.id] = n; });
+            const lines = state.mindEdges.map(e => {
+                const a = nodeMap[e.from];
+                const b = nodeMap[e.to];
+                if (!a || !b) return '';
+                return `<line x1="${a.x + 80}" y1="${a.y + 26}" x2="${b.x + 80}" y2="${b.y + 26}" stroke="#8C74C4" stroke-width="2.5" stroke-dasharray="5,4" />`;
+            }).join('');
+            svg.innerHTML = lines;
+        }
+
+        // Vocabulário & Sinônimos
+        function addVocabWord(e) {
+            e.preventDefault();
+            state.vocab.unshift({
+                id: 'vc-' + Date.now(),
+                word: document.getElementById('vocab-word').value.trim(),
+                tone: document.getElementById('vocab-tone').value.trim() || 'Geral',
+                meaning: document.getElementById('vocab-meaning').value.trim(),
+                example: document.getElementById('vocab-example').value.trim()
+            });
+            document.getElementById('vocab-word').value = '';
+            document.getElementById('vocab-tone').value = '';
+            document.getElementById('vocab-meaning').value = '';
+            document.getElementById('vocab-example').value = '';
+            renderVocab();
+            saveState(true);
+        }
+
+        function deleteVocabWord(id) {
+            state.vocab = state.vocab.filter(v => v.id !== id);
+            renderVocab();
+            saveState(true);
+        }
+
+        function renderVocab() {
+            const q = (document.getElementById('vocab-search')?.value || '').toLowerCase().trim();
+            const list = state.vocab.filter(v => !q || `${v.word} ${v.meaning} ${v.tone}`.toLowerCase().includes(q));
+            const container = document.getElementById('vocab-list');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="empty-box">Nenhuma palavra encontrada.</div>`;
+                return;
+            }
+            container.innerHTML = list.map(v => `
+                <div style="background: var(--bg-soft); border: 1px solid var(--border-soft); border-radius: 14px; padding: 11px 13px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <strong style="font-size: 0.96rem;">${esc(v.word)}</strong>
+                            <span class="badge badge-lavender">${esc(v.tone)}</span>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <button type="button" onclick="quickSyn('${esc(v.word)}')" class="btn-soft" style="padding: 3px 8px; font-size: 0.72rem;">Sinônimos</button>
+                            <button type="button" onclick="deleteVocabWord('${v.id}')" style="color: var(--danger); font-weight: 800; padding: 0 4px;">✕</button>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.84rem; margin-top: 4px;">${esc(v.meaning)}</div>
+                    ${v.example ? `<div style="font-size: 0.78rem; font-style: italic; color: var(--text-muted); margin-top: 3px;">"${esc(v.example)}"</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function slugifyPt(word) {
+            return word.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9-]/g, '');
+        }
+
+        function quickSyn(word) {
+            document.getElementById('synonym-search-input').value = word;
+            searchSynonymOnline();
+        }
+
+        function searchSynonymOnline() {
+            const q = (document.getElementById('synonym-search-input')?.value || '').trim();
+            const url = q ? `https://www.sinonimos.com.br/${slugifyPt(q)}/` : 'https://www.sinonimos.com.br/';
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function loadSynonymIframe() {
+            const q = (document.getElementById('synonym-search-input')?.value || '').trim();
+            const url = q ? `https://www.sinonimos.com.br/${slugifyPt(q)}/` : 'https://www.sinonimos.com.br/';
+            const wrap = document.getElementById('synonym-iframe-wrap');
+            const frame = document.getElementById('synonym-iframe');
+            wrap.classList.remove('hidden');
+            frame.src = url;
+        }
+
+        // ==================== 4. IDIOMAS ====================
+        function switchLangSubtab(sub) {
+            ['notes', 'words', 'alpha', 'study'].forEach(s => {
+                document.getElementById(`lang-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`langsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            renderLanguages();
+        }
+
+        function addNewLanguage(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-lang-name').value.trim();
+            const flag = document.getElementById('new-lang-flag').value.trim() || '🌍';
+            const id = 'lang-' + Date.now();
+            state.languages.push({ id, name, flag });
+            activeLangId = id;
+            document.getElementById('new-lang-name').value = '';
+            closeModal('modal-new-lang');
+            renderLanguages();
+            saveState(true);
+        }
+
+        function renderLanguages() {
+            const langs = state.languages || [];
+            if (!langs.some(l => l.id === activeLangId) && langs.length > 0) {
+                activeLangId = langs[0].id;
+            }
+            const currentLang = langs.find(l => l.id === activeLangId) || { id: 'lang-en', name: 'Inglês', flag: '🇺🇸' };
+
+            const strip = document.getElementById('lang-selector-strip');
+            if (strip) {
+                strip.innerHTML = langs.map(l => `
+                    <button type="button" onclick="activeLangId='${l.id}'; renderLanguages();" class="notebook-tab ${l.id === activeLangId ? 'active' : ''}">
+                        <span>${esc(l.flag)}</span>
+                        <span>${esc(l.name)}</span>
+                    </button>
+                `).join('');
+            }
+
+            const titleBadge = document.getElementById('lang-notes-title-badge');
+            if (titleBadge) titleBadge.textContent = `${currentLang.flag} ${currentLang.name}`;
+
+            const lstudyDate = document.getElementById('lstudy-date');
+            if (lstudyDate && !lstudyDate.value) lstudyDate.value = new Date().toISOString().split('T')[0];
+
+            renderLangNotes();
+            renderLangWords();
+            renderLangSymbols();
+            renderLangStudy();
+        }
+
+        function saveLangNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('lang-note-id').value;
+            const topic = document.getElementById('lang-note-topic').value.trim();
+            const cat = document.getElementById('lang-note-cat').value;
+            const html = sanitizeRichHTML(document.getElementById('lang-note-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva sua anotação antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (id) {
+                const idx = state.langNotes.findIndex(n => n.id === id);
+                if (idx !== -1) state.langNotes[idx] = { ...state.langNotes[idx], topic, cat, html, updatedAt: today };
+            } else {
+                state.langNotes.unshift({ id: 'ln-' + Date.now(), langId: activeLangId, topic, cat, html, updatedAt: today });
+            }
+            resetLangNoteForm();
+            renderLangNotes();
+            saveState(true);
+        }
+
+        function editLangNote(id) {
+            const n = state.langNotes.find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('lang-note-id').value = n.id;
+            document.getElementById('lang-note-topic').value = n.topic;
+            document.getElementById('lang-note-cat').value = n.cat;
+            document.getElementById('lang-note-editor').innerHTML = n.html || '';
+            document.getElementById('lang-note-cancel-btn').classList.remove('hidden');
+        }
+
+        function resetLangNoteForm() {
+            document.getElementById('lang-note-id').value = '';
+            document.getElementById('lang-note-topic').value = '';
+            document.getElementById('lang-note-editor').innerHTML = '';
+            document.getElementById('lang-note-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteLangNote(id) {
+            state.langNotes = state.langNotes.filter(n => n.id !== id);
+            renderLangNotes();
+            saveState(true);
+        }
+
+        function renderLangNotes() {
+            const grid = document.getElementById('lang-notes-grid');
+            if (!grid) return;
+            const list = (state.langNotes || []).filter(n => n.langId === activeLangId);
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação de gramática ou regra neste idioma ainda 🌍</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(n => `
+                <article class="journal-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                        <span class="badge badge-lavender">${esc(n.cat)}</span>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                            <button type="button" onclick="editLangNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                            <button type="button" onclick="deleteLangNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.topic)}</h4>
+                    <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                </article>
+            `).join('');
+        }
+
+        function setLangWordTheme(theme) {
+            activeLangWordTheme = theme;
+            document.querySelectorAll('[data-lw-theme]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lwTheme === theme);
+            });
+            renderLangWords();
+        }
+
+        function addLangWord(e) {
+            e.preventDefault();
+            state.langWords.unshift({
+                id: 'lw-' + Date.now(),
+                langId: activeLangId,
+                word: document.getElementById('lw-word').value.trim(),
+                meaning: document.getElementById('lw-meaning').value.trim(),
+                theme: document.getElementById('lw-theme').value,
+                example: document.getElementById('lw-example').value.trim()
+            });
+            document.getElementById('lw-word').value = '';
+            document.getElementById('lw-meaning').value = '';
+            document.getElementById('lw-example').value = '';
+            renderLangWords();
+            saveState(true);
+        }
+
+        function deleteLangWord(id) {
+            state.langWords = state.langWords.filter(w => w.id !== id);
+            renderLangWords();
+            saveState(true);
+        }
+
+        function renderLangWords() {
+            const grid = document.getElementById('lang-words-grid');
+            if (!grid) return;
+            const q = (document.getElementById('lw-search')?.value || '').toLowerCase().trim();
+            const list = (state.langWords || []).filter(w => {
+                if (w.langId !== activeLangId) return false;
+                if (activeLangWordTheme !== 'ALL' && w.theme !== activeLangWordTheme) return false;
+                if (q && !`${w.word} ${w.meaning} ${w.example || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma palavra cadastrada neste tema ainda 💬</div>`;
+                return;
+            }
+
+            const badgeColors = { 'Cotidiano': 'badge-mint', 'Viagens': 'badge-sky', 'Trabalho': 'badge-lavender', 'Escola': 'badge-peach', 'Outros': 'badge-butter' };
+            grid.innerHTML = list.map(w => `
+                <div class="card stack" style="gap: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="badge ${badgeColors[w.theme] || 'badge-blush'}">${esc(w.theme)}</span>
+                        <button type="button" onclick="deleteLangWord('${w.id}')" style="color: var(--danger); font-weight: 800;">✕</button>
+                    </div>
+                    <strong style="font-size: 1.05rem;">${esc(w.word)}</strong>
+                    <div style="font-size: 0.85rem; color: var(--text-main);">${esc(w.meaning)}</div>
+                    ${w.example ? `<div style="font-size: 0.78rem; font-style: italic; color: var(--text-muted); background: var(--bg-soft); padding: 7px 10px; border-radius: 10px;">"${esc(w.example)}"</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function addLangSymbol(e) {
+            e.preventDefault();
+            state.langSymbols.push({
+                id: 'ls-' + Date.now(),
+                langId: activeLangId,
+                kind: document.getElementById('ls-kind').value,
+                char: document.getElementById('ls-char').value.trim(),
+                sound: document.getElementById('ls-sound').value.trim(),
+                example: document.getElementById('ls-example').value.trim()
+            });
+            document.getElementById('ls-char').value = '';
+            document.getElementById('ls-sound').value = '';
+            document.getElementById('ls-example').value = '';
+            renderLangSymbols();
+            saveState(true);
+        }
+
+        function deleteLangSymbol(id) {
+            state.langSymbols = state.langSymbols.filter(s => s.id !== id);
+            renderLangSymbols();
+            saveState(true);
+        }
+
+        function renderLangSymbols() {
+            const alphaGrid = document.getElementById('lang-alphabet-grid');
+            const numGrid = document.getElementById('lang-numbers-grid');
+            if (!alphaGrid || !numGrid) return;
+
+            const symbols = (state.langSymbols || []).filter(s => s.langId === activeLangId);
+            const alphaList = symbols.filter(s => s.kind !== 'number');
+            const numList = symbols.filter(s => s.kind === 'number');
+
+            const renderCards = (arr, emptyMsg) => arr.length === 0
+                ? `<div class="empty-box" style="grid-column: 1 / -1;">${emptyMsg}</div>`
+                : arr.map(s => `
+                    <div class="alpha-card">
+                        <button type="button" onclick="deleteLangSymbol('${s.id}')" style="position: absolute; top: 6px; right: 8px; font-size: 0.7rem; color: var(--danger); font-weight: 800;">✕</button>
+                        <div class="alpha-glyph">${esc(s.char)}</div>
+                        <div class="alpha-sound">${esc(s.sound)}</div>
+                        ${s.example ? `<div class="alpha-ex">${esc(s.example)}</div>` : ''}
+                    </div>
+                `).join('');
+
+            alphaGrid.innerHTML = renderCards(alphaList, 'Nenhuma letra ou caractere cadastrado neste idioma ainda.');
+            numGrid.innerHTML = renderCards(numList, 'Nenhum número cadastrado neste idioma ainda.');
+        }
+
+        function addLangStudySession(e) {
+            e.preventDefault();
+            state.langStudyLogs.unshift({
+                id: 'lsl-' + Date.now(),
+                langId: activeLangId,
+                date: document.getElementById('lstudy-date').value,
+                minutes: parseInt(document.getElementById('lstudy-mins').value, 10) || 0,
+                topic: document.getElementById('lstudy-topic').value.trim()
+            });
+            document.getElementById('lstudy-mins').value = '';
+            document.getElementById('lstudy-topic').value = '';
+            renderLangStudy();
+            saveState(true);
+        }
+
+        function deleteLangStudySession(id) {
+            state.langStudyLogs = state.langStudyLogs.filter(s => s.id !== id);
+            renderLangStudy();
+            saveState(true);
+        }
+
+        function renderLangStudy() {
+            const logs = (state.langStudyLogs || []).filter(s => s.langId === activeLangId)
+                .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const totalMins = logs.reduce((acc, s) => acc + (parseInt(s.minutes, 10) || 0), 0);
+            const uniqueDays = new Set(logs.map(s => s.date).filter(Boolean)).size;
+            const avgMins = logs.length > 0 ? Math.round(totalMins / logs.length) : 0;
+
+            document.getElementById('lang-study-total-time').textContent = formatMinutesToHours(totalMins);
+            document.getElementById('lang-study-total-sessions').textContent = `${logs.length} ${logs.length === 1 ? 'sessão registrada' : 'sessões registradas'}`;
+            document.getElementById('lang-study-days').textContent = `${uniqueDays} ${uniqueDays === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('lang-study-avg').textContent = `${avgMins} min`;
+
+            const listEl = document.getElementById('lang-study-list');
+            if (!listEl) return;
+            if (logs.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhuma sessão de estudo registrada neste idioma ainda ⏱️</div>`;
+                return;
+            }
+            listEl.innerHTML = logs.map(s => `
+                <div class="exam-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span class="badge badge-lavender">📅 ${formatDateSimple(s.date)}</span>
+                        <span class="badge badge-mint">⏱️ ${s.minutes} min</span>
+                        <strong style="font-size: 0.88rem;">${esc(s.topic)}</strong>
+                    </div>
+                    <button type="button" onclick="deleteLangStudySession('${s.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 5. CONTROLE FINANCEIRO ====================
+        function openFinanceModal() {
+            document.getElementById('fin-amount').value = '';
+            document.getElementById('fin-desc').value = '';
+            openModal('modal-finance');
+        }
+
+        function saveFinanceItem(e) {
+            e.preventDefault();
+            state.finance.unshift({
+                id: 'fn-' + Date.now(),
+                bank: document.getElementById('fin-bank').value,
+                month: document.getElementById('fin-month').value,
+                cat: document.getElementById('fin-cat').value,
+                amount: parseFloat(document.getElementById('fin-amount').value) || 0,
+                desc: document.getElementById('fin-desc').value.trim()
+            });
+            closeModal('modal-finance');
+            renderFinance();
+            saveState(true);
+        }
+
+        function deleteFinanceItem(id) {
+            state.finance = state.finance.filter(f => f.id !== id);
+            renderFinance();
+            saveState(true);
+        }
+
+        function renderFinance() {
+            const all = state.finance || [];
+            const totalYear = all.reduce((a, b) => a + (b.amount || 0), 0);
+            document.getElementById('fin-kpi-year').textContent = formatBRL(totalYear);
+            document.getElementById('fin-kpi-count').textContent = `${all.length} lançamentos no ano`;
+
+            const mFilter = document.getElementById('fin-filter-month')?.value || 'ALL';
+            const bFilter = document.getElementById('fin-filter-bank')?.value || 'ALL';
+
+            const filtered = all.filter(f => {
+                if (mFilter !== 'ALL' && f.month !== mFilter) return false;
+                if (bFilter !== 'ALL' && f.bank !== bFilter) return false;
+                return true;
+            });
+
+            const filteredSum = filtered.reduce((a, b) => a + (b.amount || 0), 0);
+            document.getElementById('fin-kpi-month-label').textContent = mFilter === 'ALL' ? 'Total Filtrado' : `Gasto em ${mFilter}`;
+            document.getElementById('fin-kpi-month').textContent = formatBRL(filteredSum);
+
+            const byBank = {};
+            all.forEach(f => { byBank[f.bank] = (byBank[f.bank] || 0) + (f.amount || 0); });
+            const sortedBanks = Object.entries(byBank).sort((a, b) => b[1] - a[1]);
+            document.getElementById('fin-kpi-topbank').textContent = sortedBanks[0] ? sortedBanks[0][0] : '—';
+            document.getElementById('fin-kpi-topbank-val').textContent = sortedBanks[0] ? formatBRL(sortedBanks[0][1]) : 'R$ 0,00';
+
+            const byMonth = {};
+            all.forEach(f => { byMonth[f.month] = (byMonth[f.month] || 0) + (f.amount || 0); });
+            const maxMonth = Math.max(1, ...Object.values(byMonth));
+            const monthEntries = Object.entries(byMonth);
+            document.getElementById('fin-month-bars').innerHTML = monthEntries.length > 0
+                ? monthEntries.map(([m, val]) => `
+                    <div class="fin-bar-row">
+                        <span style="width: 78px; font-weight: 700;">${esc(m)}</span>
+                        <div class="fin-bar-track"><div class="fin-bar-fill" style="width: ${Math.round((val / maxMonth) * 100)}%;"></div></div>
+                        <span style="width: 85px; text-align: right; font-weight: 800;">${formatBRL(val)}</span>
+                    </div>
+                `).join('')
+                : `<p style="font-size: 0.8rem; color: var(--text-muted);">Sem gastos registrados.</p>`;
+
+            const maxBank = Math.max(1, ...Object.values(byBank));
+            document.getElementById('fin-bank-bars').innerHTML = sortedBanks.length > 0
+                ? sortedBanks.map(([bk, val]) => `
+                    <div class="fin-bar-row">
+                        <span style="width: 95px; font-weight: 700;">${esc(bk)}</span>
+                        <div class="fin-bar-track"><div class="fin-bar-fill" style="width: ${Math.round((val / maxBank) * 100)}%;"></div></div>
+                        <span style="width: 85px; text-align: right; font-weight: 800;">${formatBRL(val)}</span>
+                    </div>
+                `).join('')
+                : `<p style="font-size: 0.8rem; color: var(--text-muted);">Sem gastos por banco.</p>`;
+
+            const listEl = document.getElementById('finance-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhum gasto encontrado para esse filtro 💳</div>`;
+                return;
+            }
+            listEl.innerHTML = filtered.map(f => `
+                <div class="shop-item">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span class="badge badge-lavender">🏦 ${esc(f.bank)}</span>
+                        <span class="badge badge-sky">${esc(f.month)}</span>
+                        <span class="badge badge-peach">${esc(f.cat)}</span>
+                        <strong style="font-size: 0.92rem;">${esc(f.desc)}</strong>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <strong style="font-size: 0.95rem; color: var(--danger);">- ${formatBRL(f.amount)}</strong>
+                        <button type="button" onclick="deleteFinanceItem('${f.id}')" class="btn-soft" style="color: var(--danger);">✕</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 6. COISINHAS DA VIDA ====================
+        function createNote(type) {
+            const id = 'nt-' + Date.now();
+            const base = { id, type, title: type === 'table' ? 'Nova Tabela' : (type === 'checklist' ? 'Nova Lista' : 'Nova Nota'), updatedAt: 'Agora' };
+            if (type === 'checklist') base.items = [{ text: 'Primeiro item da lista', done: false }];
+            else if (type === 'table') {
+                base.headers = ['Coluna 1', 'Coluna 2', 'Coluna 3'];
+                base.rows = [['', '', ''], ['', '', '']];
+            } else base.content = '';
+            state.notes.unshift(base);
+            activeNoteId = id;
+            renderNotes();
+            saveState(true);
+        }
+
+        function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            if (activeNoteId === id) activeNoteId = state.notes[0]?.id || null;
+            renderNotes();
+            saveState(true);
+        }
+
+        function updateNoteTitle(val) {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            note.title = val;
+            renderNotesSidebarOnly();
+            saveState(false);
+        }
+
+        function updateNoteText(val) {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            note.content = val;
+            saveState(false);
+        }
+
+        function toggleNoteCheck(idx) {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note || !note.items[idx]) return;
+            note.items[idx].done = !note.items[idx].done;
+            renderNotes();
+            saveState(false);
+        }
+
+        function addNoteCheckItem() {
+            const input = document.getElementById('new-check-input');
+            const val = input.value.trim();
+            if (!val) return;
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            note.items.push({ text: val, done: false });
+            input.value = '';
+            renderNotes();
+            saveState(false);
+        }
+
+        function updateTableCell(rIdx, cIdx, val) {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note || !note.rows[rIdx]) return;
+            note.rows[rIdx][cIdx] = val;
+            saveState(false);
+        }
+
+        function updateTableHeader(cIdx, val) {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            note.headers[cIdx] = val;
+            saveState(false);
+        }
+
+        function addTableRow() {
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) return;
+            note.rows.push(new Array(note.headers.length).fill(''));
+            renderNotes();
+            saveState(false);
+        }
+
+        function renderNotesSidebarOnly() {
+            const sidebar = document.getElementById('notes-sidebar');
+            sidebar.innerHTML = state.notes.map(n => {
+                const icon = n.type === 'checklist' ? '☑️' : (n.type === 'table' ? '📊' : '📝');
+                return `
+                    <button type="button" onclick="activeNoteId='${n.id}'; renderNotes();" class="note-sidebar-item ${n.id === activeNoteId ? 'active' : ''}">
+                        <strong style="font-size: 0.88rem;">${icon} ${esc(n.title || 'Sem título')}</strong>
+                        <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || 'Salvo')}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderNotes() {
+            renderNotesSidebarOnly();
+            const editor = document.getElementById('note-editor-area');
+            const note = state.notes.find(n => n.id === activeNoteId);
+            if (!note) {
+                editor.innerHTML = `<div class="empty-box">Crie uma nota, checklist ou tabela nos botões acima 📝</div>`;
+                return;
+            }
+
+            let bodyHTML = '';
+            if (note.type === 'text') {
+                bodyHTML = `<textarea oninput="updateNoteText(this.value)" rows="10" placeholder="Escreva suas ideias aqui..." class="textarea">${esc(note.content || '')}</textarea>`;
+            } else if (note.type === 'checklist') {
+                bodyHTML = `
+                    <div class="stack" style="gap: 8px;">
+                        ${(note.items || []).map((it, idx) => `
+                            <label class="checklist-row ${it.done ? 'checked' : ''}">
+                                <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleNoteCheck(${idx})" style="width: 17px; height: 17px; accent-color: var(--blush-deep);">
+                                <span style="flex: 1; font-size: 0.88rem;">${esc(it.text)}</span>
+                            </label>
+                        `).join('')}
+                        <div style="display: flex; gap: 8px; margin-top: 6px;">
+                            <input type="text" id="new-check-input" onkeydown="if(event.key==='Enter') addNoteCheckItem()" placeholder="Novo item da lista..." class="input">
+                            <button type="button" onclick="addNoteCheckItem()" class="btn-pastel-primary">+</button>
+                        </div>
+                    </div>
+                `;
+            } else if (note.type === 'table') {
+                bodyHTML = `
+                    <div class="stack" style="gap: 10px; overflow-x: auto;">
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    ${(note.headers || []).map((h, cIdx) => `<th><input type="text" value="${esc(h)}" oninput="updateTableHeader(${cIdx}, this.value)"></th>`).join('')}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${(note.rows || []).map((row, rIdx) => `
+                                    <tr>
+                                        ${row.map((cell, cIdx) => `<td><input type="text" value="${esc(cell)}" oninput="updateTableCell(${rIdx}, ${cIdx}, this.value)" placeholder="..."></td>`).join('')}
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <button type="button" onclick="addTableRow()" class="btn-soft" style="align-self: flex-start;">+ Adicionar Linha</button>
+                    </div>
+                `;
+            }
+
+            editor.innerHTML = `
+                <div class="stack" style="gap: 14px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px;">
+                        <input type="text" value="${esc(note.title)}" oninput="updateNoteTitle(this.value)" style="font-size: 1.15rem; font-weight: 800; border: none; background: transparent; outline: none; flex: 1;">
+                        <button type="button" onclick="deleteNote('${note.id}')" class="btn-soft" style="color: var(--danger);">Excluir</button>
+                    </div>
+                    ${bodyHTML}
+                </div>
+            `;
+        }
+
+        // ==================== 7. FACULDADE ====================
+        function switchCollegeSubtab(sub) {
+            ['overview', 'notes', 'study'].forEach(s => {
+                document.getElementById(`college-panel-${s}`)?.classList.toggle('hidden', s !== sub);
+                document.getElementById(`colsub-${s}`)?.classList.toggle('active', s === sub);
+            });
+            if (sub === 'notes') renderCollegeNotes();
+            if (sub === 'study') renderCollegeStudy();
+        }
+
+        function updateSemester(val) {
+            state.college.semester = val.trim() || '2026.2';
+            saveState(true);
+        }
+
+        function openSubjectModal() {
+            document.getElementById('sub-name').value = '';
+            document.getElementById('sub-schedule').value = '';
+            openModal('modal-subject');
+        }
+
+        function saveSubject(e) {
+            e.preventDefault();
+            state.college.subjects.push({
+                id: 'sub-' + Date.now(),
+                name: document.getElementById('sub-name').value.trim(),
+                schedule: document.getElementById('sub-schedule').value.trim(),
+                absences: 0,
+                maxAbsences: parseInt(document.getElementById('sub-max-abs').value, 10) || 10
+            });
+            closeModal('modal-subject');
+            renderCollege();
+            saveState(true);
+        }
+
+        function addAbsence(subId, delta) {
+            const sub = state.college.subjects.find(s => s.id === subId);
+            if (!sub) return;
+            sub.absences = Math.max(0, (sub.absences || 0) + delta);
+            renderCollege();
+            saveState(false);
+        }
+
+        function deleteSubject(subId) {
+            state.college.subjects = state.college.subjects.filter(s => s.id !== subId);
+            renderCollege();
+            saveState(true);
+        }
+
+        function openExamModal() {
+            const sel = document.getElementById('ex-subject');
+            sel.innerHTML = state.college.subjects.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('') || '<option value="Geral">Geral</option>';
+            document.getElementById('ex-topic').value = '';
+            openModal('modal-exam');
+        }
+
+        function saveExam(e) {
+            e.preventDefault();
+            state.college.exams.push({
+                id: 'ex-' + Date.now(),
+                subject: document.getElementById('ex-subject').value,
+                type: document.getElementById('ex-type').value,
+                date: document.getElementById('ex-date').value,
+                topic: document.getElementById('ex-topic').value.trim(),
+                done: false
+            });
+            closeModal('modal-exam');
+            renderCollege();
+            saveState(true);
+        }
+
+        function toggleExamDone(id) {
+            const ex = state.college.exams.find(x => x.id === id);
+            if (!ex) return;
+            ex.done = !ex.done;
+            renderCollege();
+            saveState(false);
+        }
+
+        function deleteExam(id) {
+            state.college.exams = state.college.exams.filter(x => x.id !== id);
+            renderCollege();
+            saveState(true);
+        }
+
+        function renderCollege() {
+            document.getElementById('college-semester-input').value = state.college.semester || '2026.2';
+
+            const subGrid = document.getElementById('college-subjects-grid');
+            if (state.college.subjects.length === 0) {
+                subGrid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Adicione suas matérias deste semestre clicando em "+ Matéria" 🎓</div>`;
+            } else {
+                subGrid.innerHTML = state.college.subjects.map(s => `
+                    <div class="card stack" style="gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <span class="badge badge-sky">📘 ${esc(s.schedule || 'Semestre ' + state.college.semester)}</span>
+                            <button type="button" onclick="deleteSubject('${s.id}')" style="color: var(--danger); font-weight: 800;">✕</button>
+                        </div>
+                        <h4 style="font-size: 1rem; font-weight: 800;">${esc(s.name)}</h4>
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: var(--bg-soft); padding: 8px 10px; border-radius: 12px;">
+                            <span style="font-size: 0.78rem; font-weight: 700;">Faltas: <strong>${s.absences || 0}</strong> / ${s.maxAbsences || 10}</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" onclick="addAbsence('${s.id}', -1)" class="btn-soft" style="padding: 2px 8px;">-</button>
+                                <button type="button" onclick="addAbsence('${s.id}', 1)" class="btn-soft" style="padding: 2px 8px;">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const exams = [...state.college.exams].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+            document.getElementById('college-exams-count').textContent = `${exams.length} ${exams.length === 1 ? 'avaliação' : 'avaliações'}`;
+            const exList = document.getElementById('college-exams-list');
+
+            if (exams.length === 0) {
+                exList.innerHTML = `<div class="empty-box">Nenhuma prova ou trabalho agendado ainda 📅</div>`;
+            } else {
+                exList.innerHTML = exams.map(ex => `
+                    <div class="exam-row ${ex.done ? 'done' : ''}">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" ${ex.done ? 'checked' : ''} onchange="toggleExamDone('${ex.id}')" style="width: 18px; height: 18px; accent-color: var(--mint-deep);">
+                            <div>
+                                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+                                    <span class="badge ${ex.type === 'Prova' ? 'badge-blush' : 'badge-lavender'}">${esc(ex.type)}</span>
+                                    <strong style="font-size: 0.9rem;">${esc(ex.subject)}</strong>
+                                    <span class="badge badge-butter">📅 ${formatDateSimple(ex.date)}</span>
+                                </div>
+                                ${ex.topic ? `<div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 3px;">${esc(ex.topic)}</div>` : ''}
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteExam('${ex.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                    </div>
+                `).join('');
+            }
+
+            renderCollegeNotes();
+            renderCollegeStudy();
+        }
+
+        function saveCollegeNote(e) {
+            e.preventDefault();
+            const id = document.getElementById('col-note-id').value;
+            const title = document.getElementById('col-note-title').value.trim();
+            const subject = document.getElementById('col-note-subject').value || 'Geral';
+            const html = sanitizeRichHTML(document.getElementById('col-note-editor').innerHTML);
+            if (!html) {
+                showToast('Escreva sua anotação da aula antes de salvar ✨');
+                return;
+            }
+            const today = new Date().toLocaleDateString('pt-BR');
+            if (!Array.isArray(state.college.notes)) state.college.notes = [];
+            if (id) {
+                const idx = state.college.notes.findIndex(n => n.id === id);
+                if (idx !== -1) state.college.notes[idx] = { ...state.college.notes[idx], title, subject, html, updatedAt: today };
+            } else {
+                state.college.notes.unshift({ id: 'cn-' + Date.now(), subject, title, html, updatedAt: today });
+            }
+            resetCollegeNoteForm();
+            renderCollegeNotes();
+            saveState(true);
+        }
+
+        function editCollegeNote(id) {
+            const n = (state.college.notes || []).find(x => x.id === id);
+            if (!n) return;
+            document.getElementById('col-note-id').value = n.id;
+            document.getElementById('col-note-title').value = n.title;
+            document.getElementById('col-note-subject').value = n.subject || 'Geral';
+            document.getElementById('col-note-editor').innerHTML = n.html || '';
+            document.getElementById('col-note-cancel-btn').classList.remove('hidden');
+            document.getElementById('col-note-title').focus();
+        }
+
+        function resetCollegeNoteForm() {
+            document.getElementById('col-note-id').value = '';
+            document.getElementById('col-note-title').value = '';
+            document.getElementById('col-note-editor').innerHTML = '';
+            document.getElementById('col-note-cancel-btn').classList.add('hidden');
+        }
+
+        function deleteCollegeNote(id) {
+            state.college.notes = (state.college.notes || []).filter(n => n.id !== id);
+            renderCollegeNotes();
+            saveState(true);
+        }
+
+        function renderCollegeNotes() {
+            const selSub = document.getElementById('col-note-subject');
+            const selFilter = document.getElementById('col-note-filter');
+            if (!selSub || !selFilter) return;
+
+            const prevSub = selSub.value;
+            const prevFilter = selFilter.value || 'ALL';
+            const subOpts = (state.college.subjects || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+
+            selSub.innerHTML = `${subOpts}<option value="Geral">Geral / Outras</option>`;
+            if (prevSub) selSub.value = prevSub;
+
+            selFilter.innerHTML = `<option value="ALL">Todas as Matérias</option>${subOpts}<option value="Geral">Geral / Outras</option>`;
+            selFilter.value = prevFilter;
+
+            const filterVal = selFilter.value;
+            const notes = (state.college.notes || []).filter(n => filterVal === 'ALL' || n.subject === filterVal);
+            document.getElementById('col-note-count').textContent = `${notes.length} ${notes.length === 1 ? 'anotação' : 'anotações'}`;
+
+            const grid = document.getElementById('college-notes-grid');
+            if (notes.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column: 1 / -1;">Nenhuma anotação de aula cadastrada ainda 🎓</div>`;
+                return;
+            }
+            grid.innerHTML = notes.map(n => `
+                <article class="journal-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span class="badge badge-sky">📘 ${esc(n.subject)}</span>
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <span style="font-size: 0.72rem; color: var(--text-muted);">${esc(n.updatedAt || '')}</span>
+                            <button type="button" onclick="editCollegeNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem;">Editar</button>
+                            <button type="button" onclick="deleteCollegeNote('${n.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 1rem; font-weight: 800;">${esc(n.title)}</h4>
+                    <div class="rich-preview-html" style="font-size: 0.86rem; background: var(--bg-soft); padding: 11px 13px; border-radius: 12px; line-height: 1.6;">${sanitizeRichHTML(n.html)}</div>
+                </article>
+            `).join('');
+        }
+
+        function addCollegeStudySession(e) {
+            e.preventDefault();
+            if (!Array.isArray(state.college.studyLogs)) state.college.studyLogs = [];
+            state.college.studyLogs.unshift({
+                id: 'csl-' + Date.now(),
+                subject: document.getElementById('cstudy-subject').value || 'Geral',
+                date: document.getElementById('cstudy-date').value,
+                minutes: parseInt(document.getElementById('cstudy-mins').value, 10) || 0,
+                topic: document.getElementById('cstudy-topic').value.trim()
+            });
+            document.getElementById('cstudy-mins').value = '';
+            document.getElementById('cstudy-topic').value = '';
+            renderCollegeStudy();
+            saveState(true);
+        }
+
+        function deleteCollegeStudySession(id) {
+            state.college.studyLogs = (state.college.studyLogs || []).filter(s => s.id !== id);
+            renderCollegeStudy();
+            saveState(true);
+        }
+
+        function renderCollegeStudy() {
+            const subSel = document.getElementById('cstudy-subject');
+            if (subSel) {
+                const prev = subSel.value;
+                const subOpts = (state.college.subjects || []).map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+                subSel.innerHTML = `${subOpts}<option value="Geral">Geral</option>`;
+                if (prev) subSel.value = prev;
+            }
+            const dateInput = document.getElementById('cstudy-date');
+            if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().split('T')[0];
+
+            const logs = [...(state.college.studyLogs || [])].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+            const totalMins = logs.reduce((acc, s) => acc + (parseInt(s.minutes, 10) || 0), 0);
+            const uniqueDays = new Set(logs.map(s => s.date).filter(Boolean)).size;
+
+            const bySub = {};
+            logs.forEach(s => { bySub[s.subject] = (bySub[s.subject] || 0) + (parseInt(s.minutes, 10) || 0); });
+            const topSub = Object.entries(bySub).sort((a, b) => b[1] - a[1])[0];
+
+            document.getElementById('col-study-total-time').textContent = formatMinutesToHours(totalMins);
+            document.getElementById('col-study-total-sessions').textContent = `${logs.length} ${logs.length === 1 ? 'sessão registrada' : 'sessões registradas'}`;
+            document.getElementById('col-study-days').textContent = `${uniqueDays} ${uniqueDays === 1 ? 'dia' : 'dias'}`;
+            document.getElementById('col-study-top-sub').textContent = topSub ? topSub[0] : '—';
+            document.getElementById('col-study-top-sub-mins').textContent = topSub ? formatMinutesToHours(topSub[1]) : '0 min';
+
+            const listEl = document.getElementById('col-study-list');
+            if (!listEl) return;
+            if (logs.length === 0) {
+                listEl.innerHTML = `<div class="empty-box">Nenhuma sessão de estudo da faculdade registrada ainda ⏱️</div>`;
+                return;
+            }
+            listEl.innerHTML = logs.map(s => `
+                <div class="exam-row">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                        <span class="badge badge-sky">📘 ${esc(s.subject)}</span>
+                        <span class="badge badge-lavender">📅 ${formatDateSimple(s.date)}</span>
+                        <span class="badge badge-mint">⏱️ ${s.minutes} min</span>
+                        <strong style="font-size: 0.88rem;">${esc(s.topic)}</strong>
+                    </div>
+                    <button type="button" onclick="deleteCollegeStudySession('${s.id}')" class="btn-soft" style="padding: 4px 8px; font-size: 0.72rem; color: var(--danger);">✕</button>
+                </div>
+            `).join('');
+        }
+
+        // ==================== BACKUP JSON ====================
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cantinho-da-gi-backup-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup baixado! 💾');
+        }
+
+        function importBackup(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (parsed && typeof parsed === 'object') {
+                        state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+                        renderAll();
+                        saveState(true);
+                        closeModal('modal-backup');
+                    }
+                } catch (err) {
+                    showToast('Arquivo JSON inválido.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Inicialização
+        loadState();
+        renderAll();
+    </script>
+</body>
+</html>
